@@ -3,36 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#24090f">
+<meta name="theme-color" content="#14233b">
 <title>La Cave du Patron</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--fond:#24090f;--bois:#37121a;--creme:#f6ead9;--or:#d8ae62;--gris:#c5a9a4}
+:root{color-scheme:dark;--fond:#14233b;--bois:#1d3050;--creme:#fbf8f3;--bordeaux:#8f2943;--bordeaux-clair:#d9748b;--gris:#b4bfd0;--trait:#36445a;--t:'Noto Serif',Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--creme);font:17px/1.45 system-ui,sans-serif}
-main,header{max-width:900px;margin:auto;padding:14px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:.3em 0}
-header{display:flex;gap:12px;align-items:center}header h1{font-size:1.4rem;flex:1}
-button,.btn{font:inherit;background:var(--or);color:#2a0c10;border:0;border-radius:8px;padding:11px 16px;font-weight:600;cursor:pointer;display:inline-block}
-.sec{background:transparent;color:var(--or);border:1px solid var(--or)}
-input,select,textarea{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid #7a4650;background:var(--bois);color:var(--creme)}
-label{display:block;margin:10px 0;color:var(--gris);font-size:.95rem}
-.filtres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filtres input{grid-column:1/-1}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}
-.carte{background:none;color:var(--creme);padding:0;text-align:left;font-weight:400}
-.photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bois);border-radius:80px 80px 6px 6px}
-.carte h3{font-size:1.05rem}.carte small,.doux{color:var(--gris)}
-.fiche .photo{max-width:340px;margin:auto}
+body{margin:0;background:var(--fond);color:var(--creme);font:400 16px/1.5 Roboto,system-ui,sans-serif}
+main{display:flow-root;max-width:640px;margin:auto;padding:0 24px 32px}header{max-width:640px;margin:auto;padding:34px 24px 0}
+h1,h2,h3{font-family:var(--t);font-weight:400;margin:.3em 0}
+h1{font-size:2.25rem;line-height:1.14;margin:0}h1 i{display:block}h2{font-size:1.7rem;line-height:1.25}
+button{font:500 1rem Roboto,system-ui,sans-serif;background:var(--bordeaux);color:var(--creme);border:0;border-radius:4px;padding:12px 16px;cursor:pointer}
+.sec{background:none;color:var(--gris);border:1px solid var(--trait)}
+input,select,textarea{font:inherit;width:100%;padding:10px 0;border:0;border-bottom:1px solid #ffffff40;background:var(--fond);color:var(--creme)}
+label{display:block;margin:12px 0;color:var(--gris);font-size:.9rem}
+.mots{display:flex;gap:4px 22px;flex-wrap:wrap;margin:14px 0 0}.mots button{font-weight:400;font-size:1.05rem;background:none;color:var(--gris);border-radius:0;padding:10px 0 7px;border-bottom:2px solid transparent}
+.mots button[aria-pressed=true]{color:var(--creme);border-color:var(--bordeaux-clair)}
+:focus-visible{outline:2px solid var(--bordeaux-clair);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--bordeaux-clair)}
+main>.sec:first-child,.fiche>.sec:first-child{margin:18px 0 8px}
+::file-selector-button{font:500 .95rem Roboto,system-ui,sans-serif;background:var(--bois);color:var(--creme);border:1px solid var(--trait);border-radius:4px;padding:9px 12px;margin-right:10px}
+.compte{margin:10px 0 0;color:var(--gris);font-size:.95rem;line-height:24px}
+summary{color:var(--gris);font-size:.95rem;line-height:24px;width:max-content;margin:-34px 0 0 auto;padding:10px 0;list-style:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px}summary::-webkit-details-marker{display:none}
+details:not([open]){margin-bottom:-10px}
+.region{font:italic 400 1.1rem/1.4 var(--t);color:var(--bordeaux-clair);margin:34px 0 4px}
+.carte{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;color:var(--creme);border-radius:0;border-bottom:1px solid var(--trait);padding:14px 0 18px}
+.carte span{flex:1;min-width:0}.carte h3{margin:0;font-size:1.35rem;line-height:1.35;overflow-wrap:anywhere}.carte small{font-weight:400;font-size:.9rem}.carte small,.doux{color:var(--gris)}.carte b{font:400 1.35rem/1.35 var(--t);align-self:flex-start}
+.carte img{width:48px;height:64px;object-fit:cover;border-radius:2px}
+.fiche>p>.photo,form~p .photo,h2+p .photo{display:block;width:100%;max-width:340px;margin:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+img[src^="data:image/svg"]{display:none!important}
+.ajouter{width:100%;margin-top:32px;padding:15px}.ajouter+.ajouter{margin-top:12px}.lien{display:block;margin:18px auto 0;background:none;color:var(--gris);font-weight:400;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
 .rang{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tag{font-size:.75rem;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--bois)}
-.verif{background:#8a3b12;color:#fff}
-.vide{text-align:center;padding:40px 10px}
-#msg{position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:500px;background:var(--creme);color:#2a0c10;padding:12px;border-radius:8px;display:none}
+.tag{font-size:.75rem;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--bois)}.verif{background:var(--bordeaux);color:var(--creme)}
+.vide{text-align:center;padding:40px 10px;font-family:var(--t);font-style:italic}
+#msg{position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:500px;background:var(--creme);color:#14233b;padding:12px;border-radius:4px;display:none}
+@media(min-width:720px){body{background:#1a1a1a;padding:32px 0}header,main{background:var(--fond);padding-left:44px;padding-right:44px}header{border-radius:24px 24px 0 0;padding-top:52px}main{border-radius:0 0 24px 24px;padding-bottom:48px}}
 </style>
 </head>
 <body>
-<header><svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#8e1f2f" stroke="#d8ae62" stroke-width="5"/><path d="M32 26h36c0 22-7 30-15 32v13h11v6H36v-6h11V58c-8-2-15-10-15-32z" fill="#f6ead9"/></svg>
-<h1>La Cave du Patron</h1><button class="sec" onclick="reglages()">Réglages</button></header>
+<header><h1>La Cave <i>du Patron</i></h1></header>
 <main id="vue"></main><div id="msg" role="status"></div>
 <script>
 const CH={nom:"Nom",domaine:"Domaine",appellation:"Appellation",region:"Région",pays:"Pays",millesime:"Millésime",couleur:"Couleur",cepages:"Cépages",debut:"À boire à partir de (année)",fin:"À boire avant (année)",style:"Style",temperature:"Température de service"};
@@ -46,26 +55,64 @@ function ecrire(fn){return new Promise((ok,ko)=>{const t=db.transaction("vins","
 async function lire(){vins=await req(db.transaction("vins").objectStore("vins").getAll())}
 async function sauver(v){try{await ecrire(s=>s.put(v));await lire();return true}catch(e){dire("Impossible d'enregistrer. La mémoire du téléphone est peut-être pleine.")}}
 const photo=v=>/^data:image\//.test(v.photo)?E(v.photo):"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><path d="M39 12h12v27c10 6 10 12 10 20v51H29V59c0-8 0-14 10-20z" fill="${COUL[v.couleur]||"#777"}" stroke="#d8ae62"/><path d="M29 68h32v24H29z" fill="#f6ead9"/></svg>`);
-const pret=v=>+v.debut<=AN&&+v.fin>=AN&&!!v.debut;
+const pret=v=>!!v.fin&&+v.fin>=AN&&(!v.debut||+v.debut<=AN);
 const bientot=v=>!!v.fin&&+v.fin<=AN+1;
+
+// Vins rouges repris du tableau, ajoutés une seule fois sans toucher aux fiches déjà en cave
+const MA_CAVE=[
+{"id":"tab-rouge-3","nom":"Antraigue syrah","domaine":"Martine & Christian Rouchier","appellation":"Vin de France","region":"Ardèche","pays":"France","millesime":"2023","couleur":"rouge","cepages":"Syrah","fin":"2028","prix":"21","commentaire":"Garde : max 5 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"fin":"estimé"}},
+{"id":"tab-rouge-4","nom":"Bois des moines","domaine":"Château Gigognan","region":"Vallée du Rhône","pays":"France","couleur":"rouge","quantite":1,"statut":{"region":"estimé","millesime":"à vérifier"}},
+{"id":"tab-rouge-5","nom":"Candide","domaine":"Domaine Guion","appellation":"Bourgueil","region":"Val de Loire","pays":"France","millesime":"2019","couleur":"rouge","cepages":"Cabernet franc","prix":"13.5","commentaire":"Achat : 2026 (selon internet)","quantite":1,"statut":{"millesime":"à vérifier"}},
+{"id":"tab-rouge-6","nom":"Côtes du Roussillon-Villages","domaine":"Mas Janeil","appellation":"Côtes du Roussillon-Villages","region":"Languedoc-Roussillon","pays":"France","millesime":"2006","couleur":"rouge","cepages":"60% Grenache, 30% Syrah, 10% Mourvèdre","prix":"11.5","commentaire":"Achat : 2026 (selon internet)","quantite":1},
+{"id":"tab-rouge-7","nom":"Châteauneuf-du-Pape","domaine":"Domaine Serguier","appellation":"Châteauneuf-du-Pape","region":"Vallée du Rhône","pays":"France","millesime":"2023","couleur":"rouge","cepages":"Grenache","debut":"2030","fin":"2040","prix":"24.5","commentaire":"Garde : maturé, apogée 7 à 17 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"region":"estimé","debut":"estimé","fin":"estimé"}},
+{"id":"tab-rouge-8","nom":"Clos du Roi","domaine":"Château Gigognan","appellation":"Châteauneuf-du-Pape","region":"Vallée du Rhône","pays":"France","millesime":"2020","couleur":"rouge","cepages":"Grenache, Syrah, Mourvèdre","prix":"39","commentaire":"Prix relevé pour le 2021. Garde : 10 ans et +. Achat : 2026 (selon internet)","quantite":1,"statut":{"region":"estimé"}},
+{"id":"tab-rouge-9","nom":"Côte-Rôtie Nane Grand Saint-Cyr","domaine":"Grand Saint-Cyr","appellation":"Côte-Rôtie","region":"Vallée du Rhône","pays":"France","millesime":"2023","couleur":"rouge","cepages":"95% Syrah, 5% Viognier","debut":"2029","fin":"2039","commentaire":"Garde : 6 à 16 ans. Achat : 2026","quantite":1,"statut":{"debut":"estimé","fin":"estimé"}},
+{"id":"tab-rouge-10","nom":"Croizillon","domaine":"Les Croisilles","appellation":"Cahors","region":"Sud-Ouest","pays":"France","millesime":"2024","couleur":"rouge","cepages":"Malbec","debut":"2027","fin":"2028","prix":"8","commentaire":"Garde : 3 à 4 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"debut":"estimé","fin":"estimé"}},
+{"id":"tab-rouge-11","nom":"Cuvée Emma","domaine":"Domaine Gallety","region":"Vallée du Rhône","pays":"France","millesime":"2016","couleur":"rouge","cepages":"60% Grenache, Syrah","quantite":1},
+{"id":"tab-rouge-12","nom":"Damas pourpre","domaine":"Clos de la bonnette","appellation":"Côte-Rôtie","region":"Vallée du Rhône","pays":"France","millesime":"2020","couleur":"rouge","cepages":"Syrah","fin":"2030","prix":"60","commentaire":"Garde : 10 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"millesime":"à vérifier","fin":"estimé"}},
+{"id":"tab-rouge-13","nom":"Garrigues","domaine":"Domaine Montirius","appellation":"Vacqueyras","region":"Vallée du Rhône","pays":"France","millesime":"2021","couleur":"rouge","cepages":"70% Grenache, Syrah","fin":"2029","prix":"23","commentaire":"Garde : max 4/8 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"fin":"estimé"}},
+{"id":"tab-rouge-14","nom":"La pièce du châtaignier","domaine":"Lucas Salmon","appellation":"Vin de France","region":"Val de Loire","pays":"France","millesime":"2023","couleur":"rouge","cepages":"Merlot","prix":"16.8","commentaire":"Loire-Atlantique. Achat : 2026","quantite":2,"statut":{"millesime":"à vérifier"}},
+{"id":"tab-rouge-15","nom":"Le Lou","domaine":"Domaine Coudoulet","appellation":"Pays d'Oc","region":"Languedoc-Roussillon","pays":"France","millesime":"2024","couleur":"rouge","cepages":"Pinot noir","debut":"2026","fin":"2028","prix":"7","commentaire":"Garde : maturé 2026-2028. Achat : 2026","quantite":1},
+{"id":"tab-rouge-16","nom":"Le vol des étourneaux","domaine":"Domaine de La Mariota","appellation":"Vin de France","region":"Languedoc-Roussillon","pays":"France","millesime":"2023","couleur":"rouge","cepages":"50% Grenache, Carignan et Syrah","fin":"2026","prix":"20","commentaire":"Roussillon. Garde : max 3 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"millesime":"à vérifier","fin":"estimé"}},
+{"id":"tab-rouge-17","nom":"Les Brunes","domaine":"Domaine des Creisses","appellation":"Pays d'Oc","region":"Languedoc-Roussillon","pays":"France","millesime":"2023","couleur":"rouge","cepages":"Cabernet-Sauvignon, Syrah","fin":"2033","prix":"34","commentaire":"Hérault. Garde : max 8 à 10 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"fin":"estimé"}},
+{"id":"tab-rouge-18","nom":"Les Creisses","domaine":"Philippe Chesnelong","appellation":"Pays d'Oc","region":"Languedoc-Roussillon","pays":"France","millesime":"2024","couleur":"rouge","fin":"2032","prix":"22","commentaire":"Hérault. Garde : max 4/8 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"fin":"estimé"}},
+{"id":"tab-rouge-19","nom":"Les Mollières","domaine":"Bernard Baudry","appellation":"Chinon","region":"Val de Loire","pays":"France","millesime":"2021","couleur":"rouge","cepages":"Cabernet franc","debut":"2024","fin":"2034","prix":"22","commentaire":"Garde : 2024-2034. Achat : 2026 (selon internet)","quantite":1},
+{"id":"tab-rouge-20","nom":"Les vignes d'à Côté","domaine":"Yves Cuilleron","appellation":"IGP Collines rhodaniennes","region":"Vallée du Rhône","pays":"France","millesime":"2025","couleur":"rouge","cepages":"Syrah","debut":"2028","fin":"2030","prix":"16","commentaire":"Garde : 3 à 5 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"debut":"estimé","fin":"estimé"}},
+{"id":"tab-rouge-21","nom":"Rouge Muraglia","domaine":"Nicolas Mariotti Bindi","appellation":"Vin de France","region":"Corse","pays":"France","millesime":"2021","couleur":"rouge","cepages":"Niellucciu","debut":"2023","fin":"2026","commentaire":"Garde : 2 à 5 ans. Achat : 2026","quantite":1,"statut":{"debut":"estimé","fin":"estimé"}},
+{"id":"tab-rouge-22","nom":"Vin de France","domaine":"Nicolas Mariotti Bindi","appellation":"Vin de France","region":"Corse","pays":"France","millesime":"2021","couleur":"rouge","cepages":"Niellucciu","debut":"2023","fin":"2026","commentaire":"Garde : 2 à 5 ans. Achat : 2026","quantite":1,"statut":{"debut":"estimé","fin":"estimé"}},
+{"id":"tab-rouge-23","nom":"Pur Galet","domaine":"Maison Criner Estevan","appellation":"Crozes-Hermitage","region":"Vallée du Rhône","pays":"France","millesime":"2024","couleur":"rouge","cepages":"Syrah","prix":"20","commentaire":"Achat : 2026 (selon internet)","quantite":1},
+{"id":"tab-rouge-24","nom":"Serine","domaine":"Clusel-Roch","appellation":"Vin de France","region":"Vallée du Rhône","pays":"France","millesime":"2023","couleur":"rouge","cepages":"Syrah","fin":"2028","prix":"16","commentaire":"Garde : max 5 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"fin":"estimé"}},
+{"id":"tab-rouge-25","nom":"Syrahtata","domaine":"Cave de Tain Hermitage","appellation":"Crozes-Hermitage","region":"Vallée du Rhône","pays":"France","millesime":"2024","couleur":"rouge","fin":"2029","prix":"11","commentaire":"Garde : maturé, max 5 ans. Achat : 2026 (selon internet)","quantite":1,"statut":{"millesime":"à vérifier","fin":"estimé"}},
+{"id":"tab-rouge-26","nom":"Tour Prignac grande réserve","domaine":"Tour Prignac","appellation":"Médoc AOP, Cru Bourgeois","region":"Bordeaux","pays":"France","millesime":"2022","couleur":"rouge","cepages":"Cabernet sauvignon","quantite":1}
+];
+async function reprendre(){
+ try{if(localStorage.getItem("cave-tableau-1"))return}catch(e){}
+ const cle=a=>[a.nom,a.domaine].map(t=>String(t||"").trim().toLowerCase()).join("|"),deja=new Set(vins.map(cle));
+ await ecrire(s=>{vins.filter(v=>v.exemple).forEach(v=>s.delete(v.id));MA_CAVE.filter(v=>!deja.has(cle(v))&&!vins.some(a=>a.id==v.id)).forEach(v=>s.put({...v}))});
+ await lire();try{localStorage.setItem("cave-tableau-1","1")}catch(e){}}
 
 function accueil(){
  const opts=k=>[...new Set(vins.map(v=>v[k]).filter(Boolean))].sort();
  const sel=(k,t,l)=>`<select aria-label="${t}" onchange="F.${k}=this.value;galerie()"><option value="">${t}</option>${l.map(x=>`<option ${F[k]==x?"selected":""}>${E(x)}</option>`).join("")}</select>`;
- vue.innerHTML=`<button onclick="ajout()">Ajouter un vin</button> ${vins.some(v=>v.exemple)?'<button class="sec" onclick="sansExemples()">Supprimer les exemples</button>':""}
- <div class="filtres"><input type="search" placeholder="Chercher un vin, un domaine, un casier…" value="${E(F.q)}" oninput="F.q=this.value;galerie()">
- ${sel("couleur","Couleur",opts("couleur"))}${sel("region","Région",opts("region"))}${sel("millesime","Millésime",opts("millesime"))}${sel("boire","Maturité",["Prêt à boire","À boire bientôt"])}</div>
- <p class="doux">${vins.reduce((n,v)=>n+ +v.quantite,0)} bouteille(s) sous bonne garde</p><div class="grille" id="g"></div>`;
+ const mot=(t,c,b)=>`<button aria-pressed="${F.couleur==c&&F.boire==b}" onclick="F.couleur='${c}';F.boire='${b}';accueil()">${t}</button>`;
+ const nb=vins.reduce((n,v)=>n+ +v.quantite,0);
+ vue.innerHTML=`<p class="compte">${nb} bouteille${nb>1?"s":""}</p>
+ <details ${F.q||F.region||F.millesime?"open":""}><summary>Chercher</summary><input type="search" placeholder="Un vin, un domaine, un casier…" value="${E(F.q)}" oninput="F.q=this.value;galerie()">
+ ${sel("couleur","Couleur",opts("couleur"))}${sel("region","Région",opts("region"))}${sel("millesime","Millésime",opts("millesime"))}${sel("boire","Maturité",["Prêt à boire","À boire bientôt"])}</details>
+ <div class="mots">${mot("Tout","","")}${mot("Rouges","rouge","")}${mot("Blancs","blanc","")}${mot("À boire","","Prêt à boire")}</div>
+ <div id="g"></div><button class="ajouter" onclick="ajout()">Ajouter un vin</button>${vins.some(v=>v.exemple)?'<button class="sec ajouter" onclick="sansExemples()">Supprimer les exemples</button>':""}<button class="lien" onclick="reglages()">Réglages et sauvegarde</button>`;
  galerie()}
 function galerie(){
  const q=F.q.toLowerCase();
  const l=vins.filter(v=>[v.nom,v.domaine,v.appellation,v.cepages,v.emplacement].join(" ").toLowerCase().includes(q)&&["couleur","region","millesime"].every(k=>!F[k]||v[k]==F[k])&&(!F.boire||v.quantite>0&&(F.boire=="Prêt à boire"?pret(v):bientot(v))));
- $("#g").innerHTML=l.map(v=>`<button class="carte" onclick="fiche('${E(v.id)}')"><img class="photo" src="${photo(v)}" alt=""><h3>${E(v.nom)}</h3><small>${E(v.millesime||"Sans millésime")}, ${+v.quantite} en cave</small></button>`).join("")||`<p class="vide">${vins.length?"Aucun vin ne répond à ces critères. Le patron a pourtant cherché partout.":"La cave est vide. Un drame, mais facile à réparer : ajoutez votre première bouteille."}</p>`}
+ const reg=v=>v.region||"Région à préciser";let avant;
+ l.sort((a,b)=>reg(a).localeCompare(reg(b),"fr")||a.nom.localeCompare(b.nom,"fr"));
+ $("#g").innerHTML=l.map(v=>{const t=reg(v)!=avant?`<h2 class="region">${E(avant=reg(v))}</h2>`:"";return t+`<button class="carte" onclick="fiche('${E(v.id)}')">${v.photo?`<img src="${photo(v)}" alt="">`:""}<span><h3>${E(v.nom)}</h3><small>${E([v.domaine,v.millesime].filter(Boolean).join(", "))}</small></span><b>${+v.quantite}</b></button>`}).join("")||`<p class="vide">${vins.length?"Aucun vin ne répond à ces critères.":"La cave est vide. Ajoutez votre première bouteille."}</p>`}
 
 function fiche(id){
  const v=vins.find(x=>x.id==id);
  vue.innerHTML=`<div class="fiche"><button class="sec" onclick="accueil()">Retour à la cave</button><p><img class="photo" src="${photo(v)}" alt=""></p><h2>${E(v.nom)}</h2>
- <p>${[...Object.entries(CH).slice(1),["emplacement","Emplacement"],["prix","Prix d'achat (€)"],["note","Note sur 10"],["commentaire","Commentaire"]].filter(([k])=>v[k]).map(([k,t])=>`<span class="doux">${t} :</span> ${E(v[k])}${v.statut?.[k]=="estimé"?'<span class="tag">estimé</span>':""}<br>`).join("")}<b>${+v.quantite} en cave</b></p>
+ <p>${[...Object.entries(CH).slice(1),["emplacement","Emplacement"],["prix","Prix d'achat (€)"],["note","Note sur 10"],["commentaire","Commentaire"]].filter(([k])=>v[k]).map(([k,t])=>`<span class="doux">${t} :</span> ${E(v[k])}${["estimé","à vérifier"].includes(v.statut?.[k])?`<span class="tag ${v.statut[k]=="estimé"?"":"verif"}">${v.statut[k]}</span>`:""}<br>`).join("")}<b>${+v.quantite} en cave</b></p>
  <div class="rang"><button class="sec" id="mod">Modifier</button><button class="sec" id="sup">Supprimer</button></div>
  ${v.quantite>0?`<h3>Ouvrir une bouteille</h3><label>Plat servi<input id="plat"></label><label>Ma note sur 10<input id="nt" type="number" min="0" max="10"></label><button id="ouv">J'ai ouvert une bouteille</button>`:"<p>Plus une goutte. Il est temps de revoir le caviste.</p>"}
  ${v.hist?.length?"<h3>Historique</h3>"+v.hist.map(h=>`<p>${E(h.date)} : ${E(h.plat||"plat non noté")}${h.note?", "+E(h.note)+"/10":""}</p>`).join(""):""}</div>`;
@@ -125,18 +172,16 @@ async function importer(f){
 async function sansExemples(){await ecrire(s=>vins.filter(v=>v.exemple).forEach(v=>s.delete(v.id)));await lire();accueil()}
 
 function icone(){
- const png=t=>{const c=document.createElement("canvas");c.width=c.height=t;const x=c.getContext("2d");x.scale(t/100,t/100);x.fillStyle="#24090f";x.fillRect(0,0,100,100);x.fillStyle="#8e1f2f";x.strokeStyle="#d8ae62";x.lineWidth=4;x.beginPath();x.arc(50,50,38,0,7);x.fill();x.stroke();x.fillStyle="#f6ead9";x.fill(new Path2D("M35 30h30c0 19-6 25-12 27v11h9v5H38v-5h9V57c-6-2-12-8-12-27z"));return c.toDataURL()};
+ const png=t=>{const c=document.createElement("canvas");c.width=c.height=t;const x=c.getContext("2d");x.scale(t/100,t/100);x.fillStyle="#8f2943";x.fillRect(0,0,100,100);x.fillStyle="#fbf8f3";x.font="italic 56px Georgia,serif";x.textAlign="center";x.fillText("C",50,68);return c.toDataURL()};
  const lien=(rel,href)=>document.head.append(Object.assign(document.createElement("link"),{rel,href}));
  lien("icon",png(192));
  const url=location.href.split("#")[0];
- lien("manifest","data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"La Cave du Patron",short_name:"La Cave",start_url:url,display:"standalone",background_color:"#24090f",theme_color:"#24090f",icons:[192,512].map(t=>({src:png(t),sizes:t+"x"+t,type:"image/png"}))})))}
+ lien("manifest","data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"La Cave du Patron",short_name:"La Cave",start_url:url,display:"standalone",background_color:"#14233b",theme_color:"#14233b",icons:[192,512].map(t=>({src:png(t),sizes:t+"x"+t,type:"image/png"}))})))}
 
 (async()=>{
  icone();
  try{const r=indexedDB.open("cave-du-patron",1);r.onupgradeneeded=()=>r.result.createObjectStore("vins",{keyPath:"id"});db=await req(r);await lire();
- let neuf=true;try{neuf=!localStorage.getItem("cave-init")}catch(e){}
- if(neuf&&!vins.length){await ecrire(s=>["rouge","blanc","effervescent"].forEach((c,i)=>s.put({id:"ex"+i,exemple:true,nom:["Exemple : le Rouge du dimanche","Exemple : le Blanc des copains","Exemple : les Bulles du patron"][i],couleur:c,millesime:["2021","2024",""][i],quantite:i+1,debut:String(AN-1),fin:String(AN+[4,1,3][i])})));await lire()}
- try{localStorage.setItem("cave-init","1")}catch(e){}
+ await reprendre();
  navigator.storage?.persist?.();accueil()}
  catch(e){vue.innerHTML='<p class="vide">La cave refuse de s\'ouvrir. Quittez la navigation privée et rechargez la page.</p>'}
 })();
