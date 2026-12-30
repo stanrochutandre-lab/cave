@@ -31,18 +31,44 @@ details:not([open]){margin-bottom:-10px}
 .carte span{flex:1;min-width:0}.carte h3{margin:0;font-size:1.35rem;line-height:1.35;overflow-wrap:anywhere}.carte small{font-weight:400;font-size:.9rem}.carte small,.doux{color:var(--gris)}.carte b{font:400 1.35rem/1.35 var(--t);align-self:flex-start}
 .carte img{width:48px;height:64px;object-fit:cover;border-radius:2px}
 .fiche>p>.photo,form~p .photo,h2+p .photo{display:block;width:100%;max-width:340px;margin:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+img.net,.fiche>p>.photo.net{object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
+.fiche>p>.photo.net{padding:14px}
+.source{text-align:center;font-size:.8rem;opacity:.75;margin-top:6px}
 img[src^="data:image/svg"]{display:none!important}
 .ajouter{width:100%;margin-top:32px;padding:15px}.ajouter+.ajouter{margin-top:12px}.lien{display:block;margin:18px auto 0;background:none;color:var(--gris);font-weight:400;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+body{padding-bottom:104px}
+body[data-o=sous] header h1,body[data-o=accords] header h1,body[data-o=vins] header h1,body[data-o=plus] header h1{font-size:1.1rem;color:var(--gris)}body:not([data-o=accueil]) header h1 i{display:inline}body:not([data-o=accueil]) header{padding-top:20px}
+.barre{position:fixed;z-index:5;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bordeaux);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.barre button{background:none;padding:0;font-weight:400;font-size:.76rem;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:4px}
+.barre svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.barre i{display:grid;place-items:center;width:52px;height:30px;border-radius:15px}
+.barre [aria-current=page]{font-weight:500}.barre [aria-current=page] i{background:#4c1022}
+.barre .cam i{width:62px;height:62px;border-radius:50%;background:var(--creme);color:var(--bordeaux);margin-top:-30px;border:5px solid var(--bordeaux)}.barre .cam svg{width:27px;height:27px}
+.barre :focus-visible,.barre button:focus-visible{outline-color:var(--creme);outline-offset:0}
+#msg{z-index:6}
+.titre{font-size:1.9rem;margin:6px 0 0}
+.tuile{display:block;background:none;color:var(--creme);text-align:left;padding:0;font-weight:400;min-width:0;border-radius:4px}
+.tuile .cadre{display:block;position:relative;aspect-ratio:4/5;border-radius:4px;background:#fff;overflow:hidden}.tuile .cadre.sans{background:var(--bois)}
+.tuile img{width:100%;height:100%;object-fit:cover;display:block}.tuile img.net{object-fit:contain;padding:8px}
+.tuile .sans svg{position:absolute;inset:12% 0;height:76%;width:100%;fill:none;stroke:var(--gris);stroke-width:1.4;opacity:.6}
+.tuile .qte{position:absolute;right:8px;top:8px;background:var(--bordeaux);color:var(--creme);font-size:.85rem;border-radius:4px;padding:2px 8px}
+.tuile small{display:block;color:var(--gris);font-size:.86rem;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tuile strong{display:block;font:400 1.06rem/1.3 var(--t);overflow-wrap:anywhere}.tuile em{display:block;font-style:normal;font-size:.86rem;color:var(--bordeaux-clair)}
+.rangee{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -24px;padding:4px 24px 12px;scroll-padding:24px;scrollbar-width:none}.rangee::-webkit-scrollbar{display:none}.rangee .tuile{flex:0 0 148px;scroll-snap-align:start}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 8px}.ligne h2{font-size:1.25rem;margin:0}.ligne button{background:none;color:var(--gris);padding:10px 0;font-weight:400;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.grille{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px 14px;align-items:start}.grille .region,.grille .vide{grid-column:1/-1}.grille .region{margin:14px 0 -8px}
+.menu button{display:block;width:100%;text-align:left;background:var(--bois);margin-top:10px;padding:16px;font-weight:400}.menu small{display:block;color:var(--gris)}
+.soir{margin:26px 0 30px;padding:20px;background:var(--bois);border-radius:4px}.soir h2{margin:0 0 6px;font-size:1.45rem}.soir form{display:flex;gap:10px;align-items:end}.soir input{background:none;flex:1 1 100%;min-width:0}.soir form{flex-wrap:wrap}.soir form button{flex:1}
+.plats{display:flex;gap:8px;margin:14px -20px 0;padding:3px 20px;overflow-x:auto;scrollbar-width:none}.plats::-webkit-scrollbar{display:none}.plats button{flex:none;background:none;color:var(--gris);border:1px solid var(--trait);font-weight:400;font-size:.92rem;padding:9px 12px}
+.choix>img.net{object-fit:contain!important;padding:14px!important}.choix>img{display:block;width:100%;max-width:260px;aspect-ratio:3/4;object-fit:cover;border-radius:4px;margin:18px auto}.choix h2{margin-bottom:0}.avis{border-left:2px solid var(--bordeaux-clair);padding-left:12px}
 .rang{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .tag{font-size:.75rem;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--bois)}.verif{background:var(--bordeaux);color:var(--creme)}
 .vide{text-align:center;padding:40px 10px;font-family:var(--t);font-style:italic}
 #msg{position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:500px;background:var(--creme);color:#14233b;padding:12px;border-radius:4px;display:none}
-@media(min-width:720px){body{background:#1a1a1a;padding:32px 0}header,main{background:var(--fond);padding-left:44px;padding-right:44px}header{border-radius:24px 24px 0 0;padding-top:52px}main{border-radius:0 0 24px 24px;padding-bottom:48px}}
+@media(min-width:720px){body{background:#1a1a1a;padding:32px 0 104px}.barre{border-radius:16px 16px 0 0}header,main{background:var(--fond);padding-left:44px;padding-right:44px}header{border-radius:24px 24px 0 0;padding-top:52px}main{border-radius:0 0 24px 24px;padding-bottom:48px}}
 </style>
 </head>
 <body>
 <header><h1>La Cave <i>du Patron</i></h1></header>
-<main id="vue"></main><div id="msg" role="status"></div>
+<main id="vue"></main><nav class="barre" aria-label="Menu"></nav><div id="msg" role="status"></div>
 <script>
 const CH={nom:"Nom",domaine:"Domaine",appellation:"Appellation",region:"Région",pays:"Pays",millesime:"Millésime",couleur:"Couleur",cepages:"Cépages",debut:"À boire à partir de (année)",fin:"À boire avant (année)",style:"Style",temperature:"Température de service"};
 const COUL={rouge:"#6d0f22",blanc:"#d9c46a","rosé":"#e0868a",effervescent:"#a8b46a",doux:"#c4861f"};
@@ -54,7 +80,28 @@ const req=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko
 function ecrire(fn){return new Promise((ok,ko)=>{const t=db.transaction("vins","readwrite");fn(t.objectStore("vins"));t.oncomplete=ok;t.onabort=t.onerror=()=>ko(t.error)})}
 async function lire(){vins=await req(db.transaction("vins").objectStore("vins").getAll())}
 async function sauver(v){try{await ecrire(s=>s.put(v));await lire();return true}catch(e){dire("Impossible d'enregistrer. La mémoire du téléphone est peut-être pleine.")}}
-const photo=v=>/^data:image\//.test(v.photo)?E(v.photo):"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><path d="M39 12h12v27c10 6 10 12 10 20v51H29V59c0-8 0-14 10-20z" fill="${COUL[v.couleur]||"#777"}" stroke="#d8ae62"/><path d="M29 68h32v24H29z" fill="#f6ead9"/></svg>`);
+// Photos trouvées sur internet : affichées depuis leur site, jamais à la place d'une photo prise par vous
+const PHOTOS={
+ "tab-rouge-3":["https://leonandsonwine.com/cdn/shop/files/2020RouchierAntraigueSyrahVdF_Rhone_France.jpg?v=1698848967&width=700","leonandsonwine.com"],
+ "tab-rouge-5":["https://www.indigowine.com/wp-content/uploads/2024/08/Candide-Bourgeil_WEB.png","indigowine.com"],
+ "tab-rouge-8":["https://gigognan.fr/wp-content/uploads/2021/06/Chateau-Gigognan-Chateauneuf-du-Pape-Clos-du-Roi-Rouge-min.png","gigognan.fr"],
+ "tab-rouge-10":["https://cdn.shopify.com/s/files/1/0650/4356/2708/files/cahors-le-croizillon-chateau-les-croisille-202220251203155735_f051ac0d-c920-4527-89d9-296df2d0b2a6.png?width=700","callmewine.com"],
+ "tab-rouge-11":["https://www.cavesa.ch/img/600/744/contains/catalog/product/9/9/994224_1.jpg","cavesa.ch"],
+ "tab-rouge-12":["https://www.differentdrop.com/cdn/shop/products/2019ClosdelaBonnetteDamasPourpeCoteRotie.png?v=1639522777","differentdrop.com"],
+ "tab-rouge-15":["https://img-cdn.ankorstore.com/api/ankordam/v1/resize/products/images/5018000-47fad2386c1df2.jpg?w=900&fit=min&fm=pjpg","ankorstore.com"],
+ "tab-rouge-16":["https://finchfinewines.com/cdn/shop/files/239775.png?v=1778220247","finchfinewines.com"],
+ "tab-rouge-17":["https://www.12bouteilles.com/16554-large_default/domaine-des-creisses-les-brunes-2024.jpg","12bouteilles.com"],
+ "tab-rouge-18":["https://www.12bouteilles.com/16234-large_default/les-creisses-2024-domaine-des-creisses.jpg","12bouteilles.com"],
+ "tab-rouge-19":["https://leonandsonwine.com/cdn/shop/files/2021BernardBaudryChinonLesMollieresLoire_France.jpg?v=1722607077&width=700","leonandsonwine.com"],
+ "tab-rouge-20":["https://sweeneysd3.ie/cdn/shop/files/sweeneysd3frenchwine.webp?v=1752160218","sweeneysd3.ie"],
+ "tab-rouge-23":["https://maisoncrinerestevan.fr/wp-content/uploads/2025/10/IMG_0478-683x1024.jpg","maisoncrinerestevan.fr"],
+ "tab-rouge-24":["https://leonandsonwine.com/cdn/shop/products/2020_Domaine_Clusel-Roch_Serine-011478.jpg?v=1678476563&width=700","leonandsonwine.com"],
+ "tab-rouge-25":["https://www.cavedetain.com/boutique/366-large_default/crozes-hermitage-rouge-syrahtata.jpg","cavedetain.com"],
+ "tab-rouge-26":["https://www.chateau-tour-prignac.com/asset/img/vins/bouteille-tour-prignac-grande-reserve.png","chateau-tour-prignac.com"]
+};
+const net=v=>!v.photo&&PHOTOS[v.id];
+const cadrer=i=>{if(i.classList.contains('net')&&i.naturalWidth>.7*i.naturalHeight){i.style.objectFit='cover';i.style.padding=0}};
+const photo=v=>net(v)?E(net(v)[0]):/^data:image\//.test(v.photo)?E(v.photo):"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><path d="M39 12h12v27c10 6 10 12 10 20v51H29V59c0-8 0-14 10-20z" fill="${COUL[v.couleur]||"#777"}" stroke="#d8ae62"/><path d="M29 68h32v24H29z" fill="#f6ead9"/></svg>`);
 const pret=v=>!!v.fin&&+v.fin>=AN&&(!v.debut||+v.debut<=AN);
 const bientot=v=>!!v.fin&&+v.fin<=AN+1;
 
@@ -91,40 +138,123 @@ async function reprendre(){
  await ecrire(s=>{vins.filter(v=>v.exemple).forEach(v=>s.delete(v.id));MA_CAVE.filter(v=>!deja.has(cle(v))&&!vins.some(a=>a.id==v.id)).forEach(v=>s.put({...v}))});
  await lire();try{localStorage.setItem("cave-tableau-1","1")}catch(e){}}
 
+// Accords mets-vins : 0 = à éviter, 3 = très bon. Familles de vins : léger, frais, épicé, ample, tannique, blanc, rosé, effervescent, doux
+const PLATS=[
+["coquillages et fruits de mer",/\b(huitres?|moules?|coquillages?|fruits de mer|crevettes?|gambas|homard|langoustines?|crabe|st jacques|saint jacques|calamars?|poulpe|sushis?)\b/,{blanc:3,effervescent:3,"rosé":1.5,"léger":.5},"L'iode et le tanin font un goût métallique : il faut un vin vif et sans tanin."],
+["poisson",/\b(poissons?|saumon|thon|cabillaud|bar|loup|dorade|daurade|sole|truite|lotte|lieu|merlu|colin|sardines?|maquereaux?|rouget|turbot|raie|fish|bouillabaisse|brandade)\b/,{blanc:3,effervescent:2.5,"rosé":2,"léger":1.8,frais:1},"La chair est délicate : il faut peu de tanin et de la fraîcheur."],
+["plat épicé",/\b(curry|epice|epicee?s?|piment|pimentee?s?|thai|thailandais|indien|chili|tajine|couscous|mexicain|tacos?|fajitas?|coreen|wok)\b/,{"rosé":2.5,blanc:2,"léger":2.3,frais:2,ample:2,"épicé":1.5,tannique:.5},"Le piment durcit les tanins : mieux vaut un vin fruité et souple."],
+["gibier",/\b(gibier|chevreuil|sanglier|cerf|biche|faisan|lievre|civet)\b/,{"épicé":3,ample:3,tannique:2.5,frais:1},"Un goût fort demande un vin puissant et poivré."],
+["agneau",/\b(agneau|gigot|souris|mouton|mechoui)\b/,{ample:3,"épicé":2.8,tannique:2.7,frais:1.5},"L'agneau aime les rouges du Sud, leurs épices et leurs herbes sèches."],
+["canard",/\b(canard|magret|confit|cassoulet|oie)\b/,{tannique:3,"épicé":2.6,ample:2.5,frais:2},"Le gras du canard a besoin de tanins pour rester léger en bouche."],
+["viande rouge",/\b(viande rouge|viandes?|boeuf|steak|entrecote|bavette|cote de boeuf|onglet|rumsteck|faux filet|filet mignon de boeuf|burger|hamburger|tartare|bourguignon|pot au feu|barbecue|bbq|grillades?|brochettes?|rosbif|kebab|chili con carne)\b/,{tannique:3,"épicé":2.8,ample:2.6,frais:1.8,"léger":1},"La viande rouge adoucit les tanins : c'est le moment d'un vin qui a du corps."],
+["charcuterie",/\b(charcuterie|saucissons?|jambon|pate|terrine|rillettes|chorizo|coppa|apero|aperitif|planche|tapas)\b/,{"léger":3,frais:2.8,"rosé":2.2,effervescent:2,blanc:1.8,"épicé":1.7,ample:1.2},"Le sel et le gras demandent un vin fruité, facile à boire."],
+["porc",/\b(porc|cochon|saucisses?|travers|ribs|echine|filet mignon|lardons|choucroute|raclette|tartiflette|fondue)\b/,{frais:2.8,"léger":2.5,blanc:2.4,"épicé":2,ample:1.6,"rosé":1.5,tannique:1},"Il faut un vin frais, avec assez de fruit pour alléger le plat."],
+["volaille ou veau",/\b(volailles?|poulet|dinde|pintade|chapon|coquelet|caille|lapin|veau|blanquette|escalopes?|osso buco|viande blanche|nuggets)\b/,{"léger":2.8,frais:2.7,blanc:2.6,ample:1.8,"épicé":1.7,"rosé":1.4,tannique:1},"Une viande blanche demande un vin souple, qui ne la couvre pas."],
+["plat à la tomate ou pizza",/\b(pizzas?|tomates?|bolognaise|bolo|lasagnes?|spaghettis?|ratatouille|parmigiana|napolitaine|italien)\b/,{frais:3,ample:2.2,"rosé":2.1,"léger":2.1,"épicé":1.8,tannique:1.2},"L'acidité de la tomate va bien avec un rouge frais et fruité."],
+["champignons",/\b(champignons?|cepes?|girolles?|morilles?|truffes?|risotto)\b/,{"léger":2.9,frais:2.6,blanc:2.4,"épicé":2,ample:1.8,tannique:1.2},"Les champignons aiment les vins fins, un peu évolués."],
+["fromage",/\b(fromages?|camembert|comte|chevre|brie|roquefort|reblochon|mont d or|burrata)\b/,{blanc:3,frais:2.3,"léger":2.2,doux:2.2,ample:1.5,"épicé":1.4,tannique:.7},"Avec le fromage, trop de tanin donne de l'amertume : restez sur la souplesse."],
+["dessert",/\b(desserts?|gateau|tarte aux|chocolat|glace|fondant|crepes?|galette des rois)\b/,{doux:3,effervescent:2.3,ample:1},"Le sucre rend les vins secs plus acides : il faut de la douceur ou de la rondeur."],
+["pâtes, œufs ou cuisine crémeuse",/\b(pates|carbonara|creme|gratin|quiche|omelette|oeufs?|gnocchis?|raviolis?|tagliatelles|macaronis?)\b/,{blanc:2.8,"léger":2.6,frais:2.4,"rosé":1.7,"épicé":1.3,ample:1.3,tannique:.7},"Un plat doux et crémeux demande un vin léger, avec de la fraîcheur."],
+["légumes",/\b(legumes?|vegetarien|vegetarienne|vegan|salades?|soupe|veloute|lentilles?|pois chiches|houmous|falafels?|aubergines?|courgettes?|tofu|legumineuses|haricots|asperges?|buddha bowl)\b/,{"léger":2.7,blanc:2.7,"rosé":2.5,frais:2.4,ample:1.3,"épicé":1.4,tannique:.5},"Des saveurs végétales vont avec un vin léger et peu tannique."]];
+const RAPIDES=["Poisson","Viande rouge","Poulet","Pâtes","Pizza","Fromage","Épicé","Végétarien"];
+const nu=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/[^a-z0-9]+/g," ").trim();
+const FAM={"tab-rouge-16":"léger","tab-rouge-10":"frais","tab-rouge-14":"frais"};
+function famille(v){
+ if(v.couleur&&v.couleur!="rouge")return v.couleur;
+ if(FAM[v.id])return FAM[v.id];
+ const t=nu([v.nom,v.appellation,v.cepages,v.region,v.style].join(" ")),a=re=>re.test(t);
+ return a(/pinot noir|gamay|beaujolais|bourgogne|cinsault|poulsard|leger/)?"léger":a(/chateauneuf|vacqueyras|gigondas|grenache|mourvedre|roussillon|languedoc|ample|puissant/)&&!a(/cabernet/)?"ample":a(/syrah|cote rotie|hermitage|cornas|saint joseph/)&&!a(/cabernet/)?"épicé":a(/cabernet franc|chinon|bourgueil|saumur|niellucciu|sangiovese|corse/)?"frais":a(/cabernet|merlot|medoc|bordeaux|malbec|cahors|madiran|tannat/)?"tannique":a(/rhone/)?"ample":"frais"}
+const DIT={"léger":"rouge léger",frais:"rouge frais et fruité","épicé":"rouge épicé",ample:"rouge ample et chaleureux",tannique:"rouge charpenté"};
+const SERV={"léger":"13-14 °C, un passage de 30 min au frigo suffit",frais:"14-16 °C","épicé":"16-17 °C",ample:"16-17 °C",tannique:"17-18 °C",blanc:"9-12 °C","rosé":"9-11 °C",effervescent:"7-9 °C",doux:"8-10 °C"};
+const trouver=p=>{const t=nu(p);return PLATS.find(x=>x[1].test(t))};
+function classer(p){
+ return vins.filter(v=>+v.quantite>0).map(v=>{const f=famille(v),base=p[2][f]||0;let n=base,m="";
+  if(+v.debut>AN){n-=1.1;m=`Encore jeune, plutôt à partir de ${v.debut}. Si vous l'ouvrez, carafez-le.`}
+  else if(v.fin&&+v.fin<AN){n-=.4;m=`Sa garde conseillée s'arrêtait en ${v.fin} : goûtez-le avant de servir.`}
+  else if(v.fin&&+v.fin<=AN+1){n+=.25;m=`À boire avant fin ${v.fin}, c'est le bon moment.`}
+  if(+v.note)n+=(+v.note-6)/12;
+  return{v,f,n,m,base}}).filter(x=>x.base>0).sort((a,b)=>b.n-a.n||a.v.nom.localeCompare(b.v.nom,"fr"))}
+const boite=q=>`<div class="soir"><h2>On mange quoi ce soir ?</h2><form onsubmit="event.preventDefault();accord($('#menu').value)"><input id="menu" aria-label="Votre plat" placeholder="Poisson, gigot, pizza…" value="${E(q)}" autocomplete="off" enterkeyhint="go">${window.SpeechRecognition||window.webkitSpeechRecognition?'<button type="button" class="sec" onclick="ecouter()">Parler</button>':""}<button>Trouver</button></form><div class="plats">${RAPIDES.map(x=>`<button onclick="accord('${x}')">${x}</button>`).join("")}</div></div>`;
+function ecouter(){
+ try{const R=new(window.SpeechRecognition||window.webkitSpeechRecognition);R.lang="fr-FR";R.onresult=e=>accord(e.results[0][0].transcript);R.onerror=()=>dire("Je n'ai pas entendu. Écrivez votre plat.");R.start();dire("Je vous écoute…")}catch(e){dire("Le micro n'est pas disponible. Écrivez votre plat.")}}
+function accord(q){
+ q=q.trim();if(!q)return dire("Dites-moi ce que vous mangez.");dernier=q;
+ const p=trouver(q),tete=boite(q);scrollTo(0,0);marque("accords");
+ if(!p){vue.innerHTML=tete+`<p class="vide">Je ne connais pas ce plat. Donnez-moi l'ingrédient principal, ou choisissez ci-dessus ce qui s'en rapproche.</p>`;return}
+ const l=classer(p),[a,...reste]=l;
+ if(!a){vue.innerHTML=tete+`<p class="vide">Rien dans la cave ne va avec ce plat.</p>`;return}
+ const haut=Math.max(...Object.values(p[2])),ideal=Object.keys(p[2]).filter(k=>p[2][k]==haut),faible=a.base<2,v=a.v;
+ vue.innerHTML=tete+`<div class="choix">${faible?`<p class="avis">Avec ce plat, l'idéal serait un vin ${ideal.map(x=>DIT[x]||x).join(" ou ")}. Vous n'en avez pas en cave. Voici ${a.base<1?"le moins risqué":"ce qui s'en approche le plus"}.</p>`:""}
+ ${v.photo||net(v)?`<img${net(v)?' class="net"':""} src="${photo(v)}" alt="" onload="cadrer(this)" onerror="this.remove()">`:""}<h2>${E(v.nom)}</h2><p class="doux">${E([v.domaine,v.millesime,DIT[a.f]||a.f].filter(Boolean).join(", "))}</p>
+ <p>${p[3]}</p><p><span class="doux">Service :</span> ${E(v.temperature)||SERV[a.f]}${a.m?`<br>${E(a.m)}`:""}</p>
+ <div class="rang"><button id="ce">Je l'ouvre ce soir</button><button class="sec" onclick="fiche('${E(v.id)}')">Voir la fiche</button></div></div>
+ ${reste.length&&!(a.base<1)?`<h2 class="region">Sinon, dans votre cave</h2>`+reste.slice(0,2).map(x=>`<button class="carte" onclick="fiche('${E(x.v.id)}')">${x.v.photo||net(x.v)?`<img${net(x.v)?' class="net"':""} src="${photo(x.v)}" alt="" onload="cadrer(this)" onerror="this.remove()">`:""}<span><h3>${E(x.v.nom)}</h3><small>${E([x.v.domaine,DIT[x.f]||x.f].filter(Boolean).join(", "))}${x.m?`. ${E(x.m)}`:""}</small></span></button>`).join(""):""}`;
+ $("#ce").onclick=()=>{fiche(v.id);$("#plat").value=q;$("#plat").scrollIntoView({block:"center"})}}
+
+const IC={accueil:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',accords:'<path d="M5 3v6a2.500 2.500 0 005 0V3M7.500 3v18M15 3h5l-.4 6a2.200 2.200 0 01-4.200 0zM17.500 11.500V20M15 20.500h5"/>',photo:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>',vins:'<path d="M9 3h2v5c2 1 2.500 2.500 2.500 4v9h-7v-9c0-1.500.5-3 2.500-4zM16 6h1.500v4c1.700.8 2.200 2 2.200 3.500V21h-3"/>',plus:'<path d="M4 7h16M4 12h16M4 17h10"/>'};
+const NOMS={accueil:"Accueil",accords:"Accords",photo:"Ajouter",vins:"Mes vins",plus:"Plus"};
+let onglet="accueil";
+function marque(o){
+ if(o!="photo")onglet=o;document.body.dataset.o=o=="photo"?"sous":o;
+ $(".barre").innerHTML=Object.keys(NOMS).map(k=>`<button class="${k=="photo"?"cam":""}" ${k==o?'aria-current="page"':""} onclick="${k=="photo"?"ajout()":`aller('${k}')`}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i>${NOMS[k]}</button>`).join("")}
+let dernier="";
+function aller(o){if(o=="accords")dernier="";onglet=o;retour()}
+function retour(){scrollTo(0,0);({accueil,accords,vins:mesvins,plus})[onglet]()}
+function accords(){if(dernier)return accord(dernier);marque("accords");vue.innerHTML=boite("")+'<p class="doux">Dites votre plat, je choisis dans vos bouteilles. Les conseils suivent les cépages, l\'appellation et l\'âge du vin.</p>'}
+const tuile=(v,info)=>{const im=v.photo||net(v);return`<button class="tuile" onclick="fiche('${E(v.id)}')"><span class="cadre ${im?"":"sans"}">${im?`<img${net(v)?' class="net"':""} src="${photo(v)}" alt="" loading="lazy" onload="cadrer(this)" onerror="this.parentNode.classList.add('sans');this.outerHTML=FLACON">`:FLACON}${+v.quantite==1?"":`<span class="qte">${+v.quantite}</span>`}</span><small>${E(v.domaine)||"Domaine à préciser"}</small><strong>${E(v.nom)}${v.millesime?" "+E(v.millesime):""}</strong>${info?`<em>${E(info)}</em>`:""}</button>`};
+const FLACON='<svg viewBox="0 0 90 120" aria-hidden="true"><path d="M39 6h12v30c10 7 11 13 11 21v57H28V57c0-8 1-14 11-21zM28 68h34v26H28"/></svg>';
 function accueil(){
+ marque("accueil");
+ const la=vins.filter(v=>+v.quantite>0),nb=la.reduce((n,v)=>n+ +v.quantite,0);
+ const vite=la.filter(v=>v.fin&&+v.fin<=AN+1).sort((a,b)=>a.fin-b.fin),pr=la.filter(v=>pret(v)&&!vite.includes(v)).sort((a,b)=>a.fin-b.fin),gar=la.filter(v=>+v.debut>AN).sort((a,b)=>a.debut-b.debut);
+ const bus=vins.filter(v=>v.hist?.length);
+ const bloc=(t,l,f)=>l.length?`<div class="ligne"><h2>${t}</h2></div><div class="rangee">${l.map(v=>tuile(v,f(v))).join("")}</div>`:"";
+ vue.innerHTML=`<p class="compte">${nb} bouteille${nb>1?"s":""} en cave</p>${boite("")}`
+ +bloc("À ouvrir sans tarder",vite,v=>"avant fin "+v.fin)+bloc("Prêts à boire",pr,v=>"jusqu'en "+v.fin)+bloc("À laisser dormir",gar,v=>"à partir de "+v.debut)+bloc("Déjà goûtés",bus,v=>v.hist[0].note?v.hist[0].note+"/10":"le "+v.hist[0].date)
+ +(vins.length?"":`<p class="vide">La cave est vide. Ajoutez votre première bouteille avec le bouton photo.</p>`)}
+function plus(){
+ marque("plus");
+ const h=vins.flatMap(v=>(v.hist||[]).map(x=>({...x,v})));
+ vue.innerHTML=`<h2 class="titre">Plus</h2><div class="menu"><button onclick="reglages()">Sauvegarde<small>Exporter ou importer la cave</small></button><button onclick="ajout()">Ajouter un vin<small>Avec la photo de l'étiquette ou à la main</small></button></div>
+ <div class="ligne"><h2>Mes dégustations</h2></div>${h.map(x=>`<button class="carte" onclick="fiche('${E(x.v.id)}')"><span><h3>${E(x.v.nom)}</h3><small>${E(x.date)}, ${E(x.plat||"plat non noté")}</small></span><b>${x.note?E(x.note)+"/10":""}</b></button>`).join("")||'<p class="doux">Rien pour l\'instant. Quand vous ouvrez une bouteille, notez-la depuis sa fiche.</p>'}`}
+
+function mesvins(){
+ marque("vins");
  const opts=k=>[...new Set(vins.map(v=>v[k]).filter(Boolean))].sort();
  const sel=(k,t,l)=>`<select aria-label="${t}" onchange="F.${k}=this.value;galerie()"><option value="">${t}</option>${l.map(x=>`<option ${F[k]==x?"selected":""}>${E(x)}</option>`).join("")}</select>`;
- const mot=(t,c,b)=>`<button aria-pressed="${F.couleur==c&&F.boire==b}" onclick="F.couleur='${c}';F.boire='${b}';accueil()">${t}</button>`;
+ const mot=(t,c,b)=>`<button aria-pressed="${F.couleur==c&&F.boire==b}" onclick="F.couleur='${c}';F.boire='${b}';mesvins()">${t}</button>`;
  const nb=vins.reduce((n,v)=>n+ +v.quantite,0);
- vue.innerHTML=`<p class="compte">${nb} bouteille${nb>1?"s":""}</p>
+ vue.innerHTML=`<h2 class="titre">Mes vins</h2><p class="compte">${nb} bouteille${nb>1?"s":""}</p>
  <details ${F.q||F.region||F.millesime?"open":""}><summary>Chercher</summary><input type="search" placeholder="Un vin, un domaine, un casier…" value="${E(F.q)}" oninput="F.q=this.value;galerie()">
  ${sel("couleur","Couleur",opts("couleur"))}${sel("region","Région",opts("region"))}${sel("millesime","Millésime",opts("millesime"))}${sel("boire","Maturité",["Prêt à boire","À boire bientôt"])}</details>
  <div class="mots">${mot("Tout","","")}${mot("Rouges","rouge","")}${mot("Blancs","blanc","")}${mot("À boire","","Prêt à boire")}</div>
- <div id="g"></div><button class="ajouter" onclick="ajout()">Ajouter un vin</button>${vins.some(v=>v.exemple)?'<button class="sec ajouter" onclick="sansExemples()">Supprimer les exemples</button>':""}<button class="lien" onclick="reglages()">Réglages et sauvegarde</button>`;
+ <div id="g" class="grille"></div>${vins.some(v=>v.exemple)?'<button class="sec ajouter" onclick="sansExemples()">Supprimer les exemples</button>':""}`;
  galerie()}
 function galerie(){
  const q=F.q.toLowerCase();
  const l=vins.filter(v=>[v.nom,v.domaine,v.appellation,v.cepages,v.emplacement].join(" ").toLowerCase().includes(q)&&["couleur","region","millesime"].every(k=>!F[k]||v[k]==F[k])&&(!F.boire||v.quantite>0&&(F.boire=="Prêt à boire"?pret(v):bientot(v))));
- const reg=v=>v.region||"Région à préciser";let avant;
+ const reg=v=>v.region||"Région à préciser";
  l.sort((a,b)=>reg(a).localeCompare(reg(b),"fr")||a.nom.localeCompare(b.nom,"fr"));
- $("#g").innerHTML=l.map(v=>{const t=reg(v)!=avant?`<h2 class="region">${E(avant=reg(v))}</h2>`:"";return t+`<button class="carte" onclick="fiche('${E(v.id)}')">${v.photo?`<img src="${photo(v)}" alt="">`:""}<span><h3>${E(v.nom)}</h3><small>${E([v.domaine,v.millesime].filter(Boolean).join(", "))}</small></span><b>${+v.quantite}</b></button>`}).join("")||`<p class="vide">${vins.length?"Aucun vin ne répond à ces critères.":"La cave est vide. Ajoutez votre première bouteille."}</p>`}
+ $("#g").innerHTML=l.map(v=>{return tuile(v,reg(v))}).join("")||`<p class="vide">${vins.length?"Aucun vin ne répond à ces critères.":"La cave est vide. Ajoutez votre première bouteille."}</p>`}
 
 function fiche(id){
+ marque(onglet);
  const v=vins.find(x=>x.id==id);
- vue.innerHTML=`<div class="fiche"><button class="sec" onclick="accueil()">Retour à la cave</button><p><img class="photo" src="${photo(v)}" alt=""></p><h2>${E(v.nom)}</h2>
+ vue.innerHTML=`<div class="fiche"><button class="sec" onclick="retour()">Retour</button><p><img class="photo${net(v)?" net":""}" src="${photo(v)}" alt="" onload="cadrer(this)" onerror="this.parentNode.nextElementSibling.matches('.source')&&this.parentNode.nextElementSibling.remove();this.remove()"></p>${net(v)?`<p class="source">Photo d'illustration : ${E(net(v)[1])}. Le millésime peut différer.</p>`:""}<h2>${E(v.nom)}</h2>
  <p>${[...Object.entries(CH).slice(1),["emplacement","Emplacement"],["prix","Prix d'achat (€)"],["note","Note sur 10"],["commentaire","Commentaire"]].filter(([k])=>v[k]).map(([k,t])=>`<span class="doux">${t} :</span> ${E(v[k])}${["estimé","à vérifier"].includes(v.statut?.[k])?`<span class="tag ${v.statut[k]=="estimé"?"":"verif"}">${v.statut[k]}</span>`:""}<br>`).join("")}<b>${+v.quantite} en cave</b></p>
  <div class="rang"><button class="sec" id="mod">Modifier</button><button class="sec" id="sup">Supprimer</button></div>
  ${v.quantite>0?`<h3>Ouvrir une bouteille</h3><label>Plat servi<input id="plat"></label><label>Ma note sur 10<input id="nt" type="number" min="0" max="10"></label><button id="ouv">J'ai ouvert une bouteille</button>`:"<p>Plus une goutte. Il est temps de revoir le caviste.</p>"}
  ${v.hist?.length?"<h3>Historique</h3>"+v.hist.map(h=>`<p>${E(h.date)} : ${E(h.plat||"plat non noté")}${h.note?", "+E(h.note)+"/10":""}</p>`).join(""):""}</div>`;
  $("#mod").onclick=()=>formulaire({...v});
- $("#sup").onclick=async()=>{if(confirm("Supprimer ce vin et son historique ?")){await ecrire(s=>s.delete(v.id));await lire();accueil()}};
+ $("#sup").onclick=async()=>{if(confirm("Supprimer ce vin et son historique ?")){await ecrire(s=>s.delete(v.id));await lire();retour()}};
  if($("#ouv"))$("#ouv").onclick=async()=>{if(await sauver({...v,quantite:v.quantite-1,hist:[{date:new Date().toLocaleDateString("fr-FR"),plat:$("#plat").value,note:$("#nt").value},...v.hist||[]]})){fiche(id);dire("Santé ! C'est noté.")}};
  scrollTo(0,0)}
 
 const CONSIGNE=`Voici la photo d'une étiquette de vin. Réponds UNIQUEMENT avec un objet JSON ayant les clés ${Object.keys(CH).join(", ")}. Chaque clé vaut {"v":"valeur","s":"statut"}. Statut "lu" : écrit lisiblement sur l'étiquette. Statut "estimé" : déduit de tes connaissances (autorisé pour region, pays, couleur, cepages, debut, fin, style, temperature). Statut "à vérifier" : illisible ou incertain, avec v vide. N'invente jamais un nom, un domaine ou un millésime. couleur : rouge, blanc, rosé, effervescent ou doux. debut et fin : années sur 4 chiffres.`;
 function ajout(){
+ marque("photo");
  brouillon={quantite:1,statut:{}};
- vue.innerHTML=`<button class="sec" onclick="accueil()">Retour à la cave</button><h2>Ajouter un vin</h2>
+ vue.innerHTML=`<button class="sec" onclick="retour()">Retour</button><h2>Ajouter un vin</h2>
  <label>1. Prenez l'étiquette en photo<input type="file" accept="image/*" capture="environment" onchange="choisir(this)"></label>
  <label>ou choisissez une image<input type="file" accept="image/*" onchange="choisir(this)"></label><p id="ap"></p>
  <p>2. Copiez la consigne, puis dans ChatGPT, joignez la même photo et collez-la.</p><button onclick="copier()">Copier la consigne</button>
@@ -147,7 +277,7 @@ function remplir(){
  formulaire(brouillon)}catch(e){dire("Réponse illisible. Copiez toute la réponse de ChatGPT, accolades comprises.")}}
 function formulaire(v){
  const champ=(k,t,type="text")=>{const s=v.statut?.[k];return`<label>${t}${s?`<span class="tag ${s=="à vérifier"?"verif":""}">${E(s)}</span>`:""}${k=="couleur"?`<select name="couleur"><option value="">Choisir</option>${Object.keys(COUL).map(c=>`<option ${v.couleur==c?"selected":""}>${c}</option>`).join("")}</select>`:`<input name="${k}" type="${type}" step="any" value="${E(v[k])}">`}</label>`};
- vue.innerHTML=`<button class="sec" onclick="accueil()">Annuler</button><h2>Vérifiez la fiche</h2><p><img class="photo" style="max-width:220px" src="${photo(v)}" alt=""></p>
+ vue.innerHTML=`<button class="sec" onclick="retour()">Annuler</button><h2>Vérifiez la fiche</h2><p><img class="photo" style="max-width:220px" src="${photo(v)}" alt="" onerror="this.remove()"></p>
  <form>${Object.entries(CH).map(([k,t])=>champ(k,t)).join("")}${champ("quantite","Quantité","number")}${champ("emplacement","Emplacement (casier, carton…)")}${champ("prix","Prix d'achat (€)","number")}${champ("note","Note sur 10","number")}${champ("commentaire","Commentaire")}<button>Enregistrer</button></form>`;
  vue.querySelector("form").onsubmit=async ev=>{ev.preventDefault();
   const n={...v,...Object.fromEntries(new FormData(ev.target))};
@@ -155,21 +285,21 @@ function formulaire(v){
   n.quantite=Math.max(0,Math.floor(+n.quantite||0));
   const cle=a=>[a.nom,a.domaine,a.millesime].map(s=>String(s||"").trim().toLowerCase()).join("|");
   const d=!v.id&&vins.find(a=>cle(a)==cle(n));
-  if(d&&confirm(`Ce vin est déjà en cave (${d.quantite}). Ajouter ${n.quantite} à ce stock ?`)){if(await sauver({...d,quantite:+d.quantite+n.quantite}))accueil();return}
+  if(d&&confirm(`Ce vin est déjà en cave (${d.quantite}). Ajouter ${n.quantite} à ce stock ?`)){if(await sauver({...d,quantite:+d.quantite+n.quantite}))aller("vins");return}
   for(const k in n.statut||{})if(n[k]!=v[k])delete n.statut[k];
-  n.id=v.id||"v"+Date.now();if(await sauver(n)){accueil();dire("Rangé à la cave.")}};
+  n.id=v.id||"v"+Date.now();if(await sauver(n)){aller("vins");dire("Rangé à la cave.")}};
  scrollTo(0,0)}
 
 function reglages(){
- vue.innerHTML=`<button class="sec" onclick="accueil()">Retour à la cave</button><h2>Sauvegarde</h2><p>Vos vins restent sur ce téléphone. Exportez la cave régulièrement et gardez le fichier en lieu sûr.</p>
+ vue.innerHTML=`<button class="sec" onclick="retour()">Retour</button><h2>Sauvegarde</h2><p>Vos vins restent sur ce téléphone. Exportez la cave régulièrement et gardez le fichier en lieu sûr.</p>
  <button onclick="exporter()">Exporter ma cave</button><label>Importer une cave<input type="file" accept=".json,application/json" onchange="importer(this.files[0])"></label>`}
 function exporter(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"cave-du-patron",version:1,vins})],{type:"application/json"}));a.download=`cave-du-patron-${new Date().toISOString().slice(0,10)}.json`;a.click();dire("Fichier créé dans vos téléchargements.")}
 async function importer(f){
  try{const o=JSON.parse(await f.text());if(o.app!="cave-du-patron"||!o.vins.every(v=>/^[\w-]+$/.test(v.id)&&v.nom))throw 0;
  if(!confirm(`Importer ${o.vins.length} vin(s) ? Une fiche déjà présente sera remplacée par celle du fichier.`))return;
- await ecrire(s=>o.vins.forEach(v=>s.put({...v,quantite:+v.quantite||0})));await lire();accueil();dire("Cave restaurée.")}
+ await ecrire(s=>o.vins.forEach(v=>s.put({...v,quantite:+v.quantite||0})));await lire();aller("vins");dire("Cave restaurée.")}
  catch(e){dire("Ce fichier n'est pas un export valide de La Cave du Patron. Rien n'a été modifié.")}}
-async function sansExemples(){await ecrire(s=>vins.filter(v=>v.exemple).forEach(v=>s.delete(v.id)));await lire();accueil()}
+async function sansExemples(){await ecrire(s=>vins.filter(v=>v.exemple).forEach(v=>s.delete(v.id)));await lire();retour()}
 
 function icone(){
  const png=t=>{const c=document.createElement("canvas");c.width=c.height=t;const x=c.getContext("2d");x.scale(t/100,t/100);x.fillStyle="#8f2943";x.fillRect(0,0,100,100);x.fillStyle="#fbf8f3";x.font="italic 56px Georgia,serif";x.textAlign="center";x.fillText("C",50,68);return c.toDataURL()};
@@ -182,7 +312,7 @@ function icone(){
  icone();
  try{const r=indexedDB.open("cave-du-patron",1);r.onupgradeneeded=()=>r.result.createObjectStore("vins",{keyPath:"id"});db=await req(r);await lire();
  await reprendre();
- navigator.storage?.persist?.();accueil()}
+ navigator.storage?.persist?.();aller("accueil")}
  catch(e){vue.innerHTML='<p class="vide">La cave refuse de s\'ouvrir. Quittez la navigation privée et rechargez la page.</p>'}
 })();
 </script>
