@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24090f">
+<title>La Cave du Patron</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fond:#24090f;--bois:#37121a;--creme:#f6ead9;--or:#d8ae62;--gris:#c5a9a4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--creme);font:17px/1.45 system-ui,sans-serif}
+main,header{max-width:900px;margin:auto;padding:14px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:.3em 0}
+header{display:flex;gap:12px;align-items:center}header h1{font-size:1.4rem;flex:1}
+button,.btn{font:inherit;background:var(--or);color:#2a0c10;border:0;border-radius:8px;padding:11px 16px;font-weight:600;cursor:pointer;display:inline-block}
+.sec{background:transparent;color:var(--or);border:1px solid var(--or)}
+input,select,textarea{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid #7a4650;background:var(--bois);color:var(--creme)}
+label{display:block;margin:10px 0;color:var(--gris);font-size:.95rem}
+.filtres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filtres input{grid-column:1/-1}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}
+.carte{background:none;color:var(--creme);padding:0;text-align:left;font-weight:400}
+.photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bois);border-radius:80px 80px 6px 6px}
+.carte h3{font-size:1.05rem}.carte small,.doux{color:var(--gris)}
+.fiche .photo{max-width:340px;margin:auto}
+.rang{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{font-size:.75rem;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--bois)}
+.verif{background:#8a3b12;color:#fff}
+.vide{text-align:center;padding:40px 10px}
+#msg{position:fixed;bottom:12px;left:12px;right:12px;margin:auto;max-width:500px;background:var(--creme);color:#2a0c10;padding:12px;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<header><svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#8e1f2f" stroke="#d8ae62" stroke-width="5"/><path d="M32 26h36c0 22-7 30-15 32v13h11v6H36v-6h11V58c-8-2-15-10-15-32z" fill="#f6ead9"/></svg>
+<h1>La Cave du Patron</h1><button class="sec" onclick="reglages()">Réglages</button></header>
+<main id="vue"></main><div id="msg" role="status"></div>
+<script>
+const CH={nom:"Nom",domaine:"Domaine",appellation:"Appellation",region:"Région",pays:"Pays",millesime:"Millésime",couleur:"Couleur",cepages:"Cépages",debut:"À boire à partir de (année)",fin:"À boire avant (année)",style:"Style",temperature:"Température de service"};
+const COUL={rouge:"#6d0f22",blanc:"#d9c46a","rosé":"#e0868a",effervescent:"#a8b46a",doux:"#c4861f"};
+const AN=new Date().getFullYear(),$=s=>document.querySelector(s),vue=$("#vue");
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let db,vins=[],F={q:"",couleur:"",region:"",millesime:"",boire:""},brouillon;
+function dire(t){const m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(dire.t);dire.t=setTimeout(()=>m.style.display="none",4000)}
+const req=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+function ecrire(fn){return new Promise((ok,ko)=>{const t=db.transaction("vins","readwrite");fn(t.objectStore("vins"));t.oncomplete=ok;t.onabort=t.onerror=()=>ko(t.error)})}
+async function lire(){vins=await req(db.transaction("vins").objectStore("vins").getAll())}
+async function sauver(v){try{await ecrire(s=>s.put(v));await lire();return true}catch(e){dire("Impossible d'enregistrer. La mémoire du téléphone est peut-être pleine.")}}
+const photo=v=>/^data:image\//.test(v.photo)?E(v.photo):"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><path d="M39 12h12v27c10 6 10 12 10 20v51H29V59c0-8 0-14 10-20z" fill="${COUL[v.couleur]||"#777"}" stroke="#d8ae62"/><path d="M29 68h32v24H29z" fill="#f6ead9"/></svg>`);
+const pret=v=>+v.debut<=AN&&+v.fin>=AN&&!!v.debut;
+const bientot=v=>!!v.fin&&+v.fin<=AN+1;
+
+function accueil(){
+ const opts=k=>[...new Set(vins.map(v=>v[k]).filter(Boolean))].sort();
+ const sel=(k,t,l)=>`<select aria-label="${t}" onchange="F.${k}=this.value;galerie()"><option value="">${t}</option>${l.map(x=>`<option ${F[k]==x?"selected":""}>${E(x)}</option>`).join("")}</select>`;
+ vue.innerHTML=`<button onclick="ajout()">Ajouter un vin</button> ${vins.some(v=>v.exemple)?'<button class="sec" onclick="sansExemples()">Supprimer les exemples</button>':""}
+ <div class="filtres"><input type="search" placeholder="Chercher un vin, un domaine, un casier…" value="${E(F.q)}" oninput="F.q=this.value;galerie()">
+ ${sel("couleur","Couleur",opts("couleur"))}${sel("region","Région",opts("region"))}${sel("millesime","Millésime",opts("millesime"))}${sel("boire","Maturité",["Prêt à boire","À boire bientôt"])}</div>
+ <p class="doux">${vins.reduce((n,v)=>n+ +v.quantite,0)} bouteille(s) sous bonne garde</p><div class="grille" id="g"></div>`;
+ galerie()}
+function galerie(){
+ const q=F.q.toLowerCase();
+ const l=vins.filter(v=>[v.nom,v.domaine,v.appellation,v.cepages,v.emplacement].join(" ").toLowerCase().includes(q)&&["couleur","region","millesime"].every(k=>!F[k]||v[k]==F[k])&&(!F.boire||v.quantite>0&&(F.boire=="Prêt à boire"?pret(v):bientot(v))));
+ $("#g").innerHTML=l.map(v=>`<button class="carte" onclick="fiche('${E(v.id)}')"><img class="photo" src="${photo(v)}" alt=""><h3>${E(v.nom)}</h3><small>${E(v.millesime||"Sans millésime")}, ${+v.quantite} en cave</small></button>`).join("")||`<p class="vide">${vins.length?"Aucun vin ne répond à ces critères. Le patron a pourtant cherché partout.":"La cave est vide. Un drame, mais facile à réparer : ajoutez votre première bouteille."}</p>`}
+
+function fiche(id){
+ const v=vins.find(x=>x.id==id);
+ vue.innerHTML=`<div class="fiche"><button class="sec" onclick="accueil()">Retour à la cave</button><p><img class="photo" src="${photo(v)}" alt=""></p><h2>${E(v.nom)}</h2>
+ <p>${[...Object.entries(CH).slice(1),["emplacement","Emplacement"],["prix","Prix d'achat (€)"],["note","Note sur 10"],["commentaire","Commentaire"]].filter(([k])=>v[k]).map(([k,t])=>`<span class="doux">${t} :</span> ${E(v[k])}${v.statut?.[k]=="estimé"?'<span class="tag">estimé</span>':""}<br>`).join("")}<b>${+v.quantite} en cave</b></p>
+ <div class="rang"><button class="sec" id="mod">Modifier</button><button class="sec" id="sup">Supprimer</button></div>
+ ${v.quantite>0?`<h3>Ouvrir une bouteille</h3><label>Plat servi<input id="plat"></label><label>Ma note sur 10<input id="nt" type="number" min="0" max="10"></label><button id="ouv">J'ai ouvert une bouteille</button>`:"<p>Plus une goutte. Il est temps de revoir le caviste.</p>"}
+ ${v.hist?.length?"<h3>Historique</h3>"+v.hist.map(h=>`<p>${E(h.date)} : ${E(h.plat||"plat non noté")}${h.note?", "+E(h.note)+"/10":""}</p>`).join(""):""}</div>`;
+ $("#mod").onclick=()=>formulaire({...v});
+ $("#sup").onclick=async()=>{if(confirm("Supprimer ce vin et son historique ?")){await ecrire(s=>s.delete(v.id));await lire();accueil()}};
+ if($("#ouv"))$("#ouv").onclick=async()=>{if(await sauver({...v,quantite:v.quantite-1,hist:[{date:new Date().toLocaleDateString("fr-FR"),plat:$("#plat").value,note:$("#nt").value},...v.hist||[]]})){fiche(id);dire("Santé ! C'est noté.")}};
+ scrollTo(0,0)}
+
+const CONSIGNE=`Voici la photo d'une étiquette de vin. Réponds UNIQUEMENT avec un objet JSON ayant les clés ${Object.keys(CH).join(", ")}. Chaque clé vaut {"v":"valeur","s":"statut"}. Statut "lu" : écrit lisiblement sur l'étiquette. Statut "estimé" : déduit de tes connaissances (autorisé pour region, pays, couleur, cepages, debut, fin, style, temperature). Statut "à vérifier" : illisible ou incertain, avec v vide. N'invente jamais un nom, un domaine ou un millésime. couleur : rouge, blanc, rosé, effervescent ou doux. debut et fin : années sur 4 chiffres.`;
+function ajout(){
+ brouillon={quantite:1,statut:{}};
+ vue.innerHTML=`<button class="sec" onclick="accueil()">Retour à la cave</button><h2>Ajouter un vin</h2>
+ <label>1. Prenez l'étiquette en photo<input type="file" accept="image/*" capture="environment" onchange="choisir(this)"></label>
+ <label>ou choisissez une image<input type="file" accept="image/*" onchange="choisir(this)"></label><p id="ap"></p>
+ <p>2. Copiez la consigne, puis dans ChatGPT, joignez la même photo et collez-la.</p><button onclick="copier()">Copier la consigne</button>
+ <textarea id="cons" rows="3" readonly>${E(CONSIGNE)}</textarea>
+ <label>3. Collez ici la réponse de ChatGPT<textarea id="rep" rows="5"></textarea></label>
+ <div class="rang"><button onclick="remplir()">Préremplir la fiche</button><button class="sec" onclick="formulaire(brouillon)">Saisir à la main</button></div>`;scrollTo(0,0)}
+function copier(){navigator.clipboard?.writeText(CONSIGNE).then(()=>dire("Consigne copiée."),()=>{$("#cons").select();dire("Copiez le texte sélectionné.")})}
+async function choisir(input){
+ try{const img=await createImageBitmap(input.files[0]);
+ const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");
+ const e=Math.max(900/img.width,1200/img.height);x.drawImage(img,(900-img.width*e)/2,(1200-img.height*e)/2,img.width*e,img.height*e);
+ const d=x.getImageData(0,0,900,1200).data;let s=0,n=0;for(let i=0;i<d.length;i+=400){s+=d[i]+d[i+1]+d[i+2];n+=3}
+ const g=Math.min(1.25,Math.max(.95,115/(s/n||115)));
+ const c2=document.createElement("canvas");c2.width=900;c2.height=1200;const y=c2.getContext("2d");y.filter=`brightness(${g}) contrast(1.04)`;y.drawImage(c,0,0);
+ brouillon.photo=c2.toDataURL("image/jpeg",.82);$("#ap").innerHTML=`<img class="photo" style="max-width:180px" src="${brouillon.photo}" alt="Aperçu">`;
+ }catch(e){dire("Cette image ne s'ouvre pas. Essayez une photo JPEG.")}}
+function remplir(){
+ try{const t=$("#rep").value,o=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+ for(const k in CH){const c=o[k]||{};brouillon[k]=String(c.v??"");brouillon.statut[k]=brouillon[k]&&c.s!="à vérifier"?(c.s=="lu"?"lu":"estimé"):"à vérifier"}
+ formulaire(brouillon)}catch(e){dire("Réponse illisible. Copiez toute la réponse de ChatGPT, accolades comprises.")}}
+function formulaire(v){
+ const champ=(k,t,type="text")=>{const s=v.statut?.[k];return`<label>${t}${s?`<span class="tag ${s=="à vérifier"?"verif":""}">${E(s)}</span>`:""}${k=="couleur"?`<select name="couleur"><option value="">Choisir</option>${Object.keys(COUL).map(c=>`<option ${v.couleur==c?"selected":""}>${c}</option>`).join("")}</select>`:`<input name="${k}" type="${type}" step="any" value="${E(v[k])}">`}</label>`};
+ vue.innerHTML=`<button class="sec" onclick="accueil()">Annuler</button><h2>Vérifiez la fiche</h2><p><img class="photo" style="max-width:220px" src="${photo(v)}" alt=""></p>
+ <form>${Object.entries(CH).map(([k,t])=>champ(k,t)).join("")}${champ("quantite","Quantité","number")}${champ("emplacement","Emplacement (casier, carton…)")}${champ("prix","Prix d'achat (€)","number")}${champ("note","Note sur 10","number")}${champ("commentaire","Commentaire")}<button>Enregistrer</button></form>`;
+ vue.querySelector("form").onsubmit=async ev=>{ev.preventDefault();
+  const n={...v,...Object.fromEntries(new FormData(ev.target))};
+  if(!n.nom.trim())return dire("Il manque au moins le nom du vin.");
+  n.quantite=Math.max(0,Math.floor(+n.quantite||0));
+  const cle=a=>[a.nom,a.domaine,a.millesime].map(s=>String(s||"").trim().toLowerCase()).join("|");
+  const d=!v.id&&vins.find(a=>cle(a)==cle(n));
+  if(d&&confirm(`Ce vin est déjà en cave (${d.quantite}). Ajouter ${n.quantite} à ce stock ?`)){if(await sauver({...d,quantite:+d.quantite+n.quantite}))accueil();return}
+  for(const k in n.statut||{})if(n[k]!=v[k])delete n.statut[k];
+  n.id=v.id||"v"+Date.now();if(await sauver(n)){accueil();dire("Rangé à la cave.")}};
+ scrollTo(0,0)}
+
+function reglages(){
+ vue.innerHTML=`<button class="sec" onclick="accueil()">Retour à la cave</button><h2>Sauvegarde</h2><p>Vos vins restent sur ce téléphone. Exportez la cave régulièrement et gardez le fichier en lieu sûr.</p>
+ <button onclick="exporter()">Exporter ma cave</button><label>Importer une cave<input type="file" accept=".json,application/json" onchange="importer(this.files[0])"></label>`}
+function exporter(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"cave-du-patron",version:1,vins})],{type:"application/json"}));a.download=`cave-du-patron-${new Date().toISOString().slice(0,10)}.json`;a.click();dire("Fichier créé dans vos téléchargements.")}
+async function importer(f){
+ try{const o=JSON.parse(await f.text());if(o.app!="cave-du-patron"||!o.vins.every(v=>/^[\w-]+$/.test(v.id)&&v.nom))throw 0;
+ if(!confirm(`Importer ${o.vins.length} vin(s) ? Une fiche déjà présente sera remplacée par celle du fichier.`))return;
+ await ecrire(s=>o.vins.forEach(v=>s.put({...v,quantite:+v.quantite||0})));await lire();accueil();dire("Cave restaurée.")}
+ catch(e){dire("Ce fichier n'est pas un export valide de La Cave du Patron. Rien n'a été modifié.")}}
+async function sansExemples(){await ecrire(s=>vins.filter(v=>v.exemple).forEach(v=>s.delete(v.id)));await lire();accueil()}
+
+function icone(){
+ const png=t=>{const c=document.createElement("canvas");c.width=c.height=t;const x=c.getContext("2d");x.scale(t/100,t/100);x.fillStyle="#24090f";x.fillRect(0,0,100,100);x.fillStyle="#8e1f2f";x.strokeStyle="#d8ae62";x.lineWidth=4;x.beginPath();x.arc(50,50,38,0,7);x.fill();x.stroke();x.fillStyle="#f6ead9";x.fill(new Path2D("M35 30h30c0 19-6 25-12 27v11h9v5H38v-5h9V57c-6-2-12-8-12-27z"));return c.toDataURL()};
+ const lien=(rel,href)=>document.head.append(Object.assign(document.createElement("link"),{rel,href}));
+ lien("icon",png(192));
+ const url=location.href.split("#")[0];
+ lien("manifest","data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"La Cave du Patron",short_name:"La Cave",start_url:url,display:"standalone",background_color:"#24090f",theme_color:"#24090f",icons:[192,512].map(t=>({src:png(t),sizes:t+"x"+t,type:"image/png"}))})))}
+
+(async()=>{
+ icone();
+ try{const r=indexedDB.open("cave-du-patron",1);r.onupgradeneeded=()=>r.result.createObjectStore("vins",{keyPath:"id"});db=await req(r);await lire();
+ let neuf=true;try{neuf=!localStorage.getItem("cave-init")}catch(e){}
+ if(neuf&&!vins.length){await ecrire(s=>["rouge","blanc","effervescent"].forEach((c,i)=>s.put({id:"ex"+i,exemple:true,nom:["Exemple : le Rouge du dimanche","Exemple : le Blanc des copains","Exemple : les Bulles du patron"][i],couleur:c,millesime:["2021","2024",""][i],quantite:i+1,debut:String(AN-1),fin:String(AN+[4,1,3][i])})));await lire()}
+ try{localStorage.setItem("cave-init","1")}catch(e){}
+ navigator.storage?.persist?.();accueil()}
+ catch(e){vue.innerHTML='<p class="vide">La cave refuse de s\'ouvrir. Quittez la navigation privée et rechargez la page.</p>'}
+})();
+</script>
+</body>
+</html>
