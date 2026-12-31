@@ -1286,6 +1286,20 @@ function icone(){
  const url=location.href.split("#")[0];
  lien("manifest","data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"La Cave du Patron… et de la Patronne",short_name:"La Cave",start_url:url,display:"standalone",background_color:"#fbf8f1",theme_color:"#8f0d32",icons:[192,512].map(t=>({src:png(t),sizes:t+"x"+t,type:"image/png"}))})))}
 
+// ---------- Glisser le doigt : onglet voisin, ou retour depuis une page ouverte ----------
+{let g=null,modifie=false;
+ new MutationObserver(()=>modifie=false).observe(vue,{childList:true});
+ vue.addEventListener("input",()=>modifie=true);
+ const defile=e=>{for(;e&&e!=document.body;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false};
+ document.addEventListener("touchstart",e=>{const t=e.touches[0];g=e.touches.length>1||t.clientX<24||t.clientX>innerWidth-24||e.target.closest("input,select,textarea,.barre,header")||defile(e.target)||(window.visualViewport?.scale||1)>1.05?null:{x:t.clientX,y:t.clientY,h:Date.now()}},{passive:true});
+ document.addEventListener("touchmove",e=>{if(e.touches.length>1)g=null},{passive:true});
+ document.addEventListener("touchcancel",()=>g=null);
+ document.addEventListener("touchend",e=>{if(!g)return;const t=e.changedTouches[0],x=t.clientX-g.x,y=t.clientY-g.y,d=Date.now()-g.h;g=null;
+  if(Math.abs(x)<60||Math.abs(x)<2*Math.abs(y)||d>700||String(getSelection()))return;
+  const r=vue.querySelector('.haut .rond[aria-label="Retour"]');
+  if(r||document.body.dataset.o=="sous"){if(r&&x>0&&!modifie&&!vue.querySelector(".gestes")&&vue.querySelectorAll("input,select,textarea").length<7)r.click();return}
+  const k=Object.keys(NOMS),i=k.indexOf(onglet),n=k[i+(x<0?1:-1)];if(i>=0&&n)aller(n)},{passive:true})}
+
 (async()=>{
  icone();
  try{const r=indexedDB.open("cave-du-patron",1);r.onupgradeneeded=()=>r.result.createObjectStore("vins",{keyPath:"id"});db=await req(r);await lire();
