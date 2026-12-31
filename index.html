@@ -132,6 +132,7 @@ input:not([type=checkbox]):not([type=file]),select,textarea{background:var(--boi
 input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--bordeaux-clair)}::placeholder{color:#5f4a45}
 .recherche{position:relative}.recherche input{margin:0!important;padding:16px 60px 16px 18px!important;border-radius:999px!important}.recherche button{position:absolute;right:5px;top:5px;bottom:5px;width:46px;padding:0;border-radius:50%;display:grid;place-items:center}.recherche svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}.recherche+.plats{margin:12px -24px 0;padding:3px 24px}
 .bouton{display:inline-block;position:relative;background:var(--bordeaux);color:var(--sur);font-size:1rem;margin:0;cursor:pointer}.bouton.sec{background:var(--bois)}.bouton input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:0}.bouton:focus-within{outline:2px solid var(--bordeaux-clair);outline-offset:3px}
+.garde :checked+span{opacity:1;text-decoration:none}
 /* accueil */
 .une{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:18px 20px;align-items:center;margin:20px 0 0}.une .bouteille{padding:0;aspect-ratio:3/4.4;width:100%;display:grid}.une .vg{width:100%;height:100%;background:none!important}.une .vg img.net{padding:14px}.une h2{font-size:1.75rem;line-height:1.15;margin:2px 0 6px;overflow-wrap:anywhere}.une p{margin:0}.une .sur{color:var(--gris);font:650 1.02rem var(--t)}.une .quand{margin:10px 0 16px}
 .avec{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:var(--bois);text-align:left;padding:10px;border-radius:var(--r);font-weight:400}.avec .papier{flex:0 0 68px;height:68px;border-radius:10px}.avec small{display:block;color:var(--gris)}.avec strong{font:650 1.18rem/1.25 var(--t)}
@@ -408,7 +409,7 @@ function classer(p){
   if(w&&w.d>AN){n-=10;m=`Encore jeune, plutôt à partir de ${w.d}. Si vous l'ouvrez, carafez-le deux heures.`}
   else if(w&&w.f<AN){n-=5;m=`Il a sans doute passé son apogée (vers ${w.p}). Goûtez-le avant de servir.`}
   else if(w&&w.f<=AN+1){n+=2.5;m=`À boire avant fin ${w.f}, c'est le bon moment.`}
-  if(+v.note)n+=(+v.note-6)*.8;else if(surCinq(v))n+=(surCinq(v)-4)*4;
+  if(moyenne(v))n+=(moyenne(v)-6)*.8;else if(surCinq(v))n+=(surCinq(v)-4)*4;
   return{v,f,n,m,c,base}}).filter(x=>x.base>=3).sort((a,b)=>b.n-a.n||a.v.nom.localeCompare(b.v.nom,"fr"))}
 const service=(v,f)=>age(v)>=9?"Mettez la bouteille debout la veille, ouvrez-la une heure avant, sans carafe.":/[EAT]/.test(f)&&age(v)<=3?"Passez-le en carafe une heure, il est encore serré.":/[EAT]/.test(f)?"Ouvrez-le une demi-heure avant.":f=="L"?"Ouvrez-le au dernier moment.":"";
 const puce=n=>`<button type="button" data-p="${E(n)}" onclick="accord(this.dataset.p)">${E(n[0].toUpperCase()+n.slice(1))}</button>`;
@@ -469,8 +470,8 @@ const vingt=x=>String(x).replace(".",",");
 const surCinq=v=>+v.vivino>=1&&+v.vivino<=5?+v.vivino:(NOTES[v.id]||[0])[0];
 // Votre note d'abord, puis la note Vivino saisie, puis celle trouvée sur internet
 function noteDe(v){
- const h=(v.hist||[]).find(x=>x.note),m=+v.note||(h?+h.note:0),b=x=>Math.max(0,Math.min(100,Math.round(x)));
- if(m)return{c:b(m*10),t:`Votre note, ${vingt(m)}/10`};
+ const m=moyenne(v),b=x=>Math.max(0,Math.min(100,Math.round(x)));
+ if(m)return{c:b(m*10),t:`${noteDuRole(v,"patron")&&noteDuRole(v,"patronne")?"Moyenne de vos deux notes":noteDuRole(v,"patronne")?"Note de la Patronne":noteDuRole(v,"patron")?"Note du Patron":"Votre note"}, ${vingt(m)}/10`};
  const n=surCinq(v);return n?{c:b((n-3)/1.5*100),t:+v.vivino?`Vivino ${vingt(+v.vivino)}/5, saisie par vous`:"d'après "+(SOURCES[v.id]||[]).map(x=>x[0]).join(" et ")}:null}
 // Pour rire : sous 4,0/5 (67 sur 100), les rois du nanar ; à partir de 4,0/5, les stars. Du plus léger au plus grand. Uniquement Gabin (né en 1904) et ceux nés après lui
 const NANARS=[
@@ -677,10 +678,10 @@ const LIENPLUS=`<button class="lien" onclick="aller('plus')">Dégustations, acha
 function plus(){
  marque("plus");
  const h=vins.flatMap(v=>(v.hist||[]).map(x=>({...x,v})));
- vue.innerHTML=`<h2 class="titre">Dégustations, achats et sauvegarde</h2><div class="menu"><button onclick="reglages()">Sauvegarde<small>Exporter ou importer la cave</small></button><button onclick="ajout()">Ajouter un vin<small>Avec la photo de l'étiquette ou à la main</small></button></div>
+ vue.innerHTML=`<h2 class="titre">Dégustations, achats et sauvegarde</h2><div class="menu"><button onclick="commune()">Cave commune<small id="etatcom">${commun?texteEtat():"Partager les vins entre deux téléphones"}</small></button><button onclick="reglages()">Sauvegarde<small>Exporter ou importer la cave</small></button><button onclick="ajout()">Ajouter un vin<small>Avec la photo de l'étiquette ou à la main</small></button></div>
  <div class="ligne"><h2>À racheter</h2></div>${vins.filter(v=>v.racheter).map(v=>`<div class="carte"><span><h3>${E(v.nom)}</h3><small>${E([v.domaine,v.prix&&v.prix.replace(".",",")+" €",+v.quantite+" en cave"].filter(Boolean).join(", "))}</small></span><button class="sec" onclick="racheter('${E(v.id)}',false).then(plus)">Retirer</button></div>`).join("")||'<p class="doux">Rien à racheter. Cochez « On en rachète » quand une bouteille vous a plu.</p>'}
  ${equilibre()}
- <div class="ligne"><h2>Mes dégustations</h2></div>${h.map(x=>`<button class="carte" onclick="fiche('${E(x.v.id)}')"><span><h3>${E(x.v.nom)}</h3><small>${E(x.date)}, ${E(x.plat||"plat non noté")}${x.avec?", avec "+E(x.avec):""}</small></span><b>${x.note?E(x.note)+"/10":""}</b></button>`).join("")||'<p class="doux">Rien pour l\'instant. Quand vous ouvrez une bouteille, notez-la depuis sa fiche.</p>'}`}
+ <div class="ligne"><h2>Mes dégustations</h2></div>${h.map(x=>`<button class="carte" onclick="fiche('${E(x.v.id)}')"><span><h3>${E(x.v.nom)}</h3><small>${E(x.date)}, ${E(x.plat||"plat non noté")}${x.avec?", avec "+E(x.avec):""}${x.qui?", "+ROLES[x.qui]:""}</small></span><b>${x.note?E(x.note)+"/10":""}</b></button>`).join("")||'<p class="doux">Rien pour l\'instant. Quand vous ouvrez une bouteille, notez-la depuis sa fiche.</p>'}`}
 
 function mesvins(){
  marque("vins");
@@ -708,10 +709,10 @@ function fiche(id){
  ${blocInfos(v)}
  <div class="rang"><button class="sec" id="mod">Modifier</button><button class="sec" id="sup">Supprimer</button></div>
  ${v.quantite>0?`<h3>Ouvrir une bouteille</h3><label>Plat servi<input id="plat"></label><label>Avec qui<input id="avec"></label><label>Ma note sur 10<input id="nt" type="number" min="0" max="10"></label><label><input type="checkbox" id="rac" style="width:auto;margin-right:8px" ${v.racheter?"checked":""}>On en rachète</label><button id="ouv">J'ai ouvert une bouteille</button>`:"<p>Plus une goutte. Il est temps de revoir le caviste.</p>"}
- ${v.hist?.length?"<h3>Historique</h3>"+v.hist.map(h=>`<p>${E(h.date)} : ${E(h.plat||"plat non noté")}${h.avec?", avec "+E(h.avec):""}${h.note?", "+E(h.note)+"/10":""}</p>`).join(""):""}</div></div>`;
+ ${v.hist?.length?"<h3>Historique</h3>"+v.hist.map(h=>`<p>${E(h.date)} : ${E(h.plat||"plat non noté")}${h.avec?", avec "+E(h.avec):""}${h.note?`, ${h.qui?NOMROLE[h.qui]+" ":""}${E(h.note)}/10`:""}</p>`).join(""):""}</div></div>`;
  $("#mod").onclick=()=>formulaire({...vins.find(x=>x.id==id)});
  $("#sup").onclick=async()=>{if(confirm("Supprimer ce vin et son historique ?")){await ecrire(s=>s.delete(v.id));await lire();retour()}};
- if($("#ouv"))$("#ouv").onclick=async()=>{if(await sauver({...vins.find(x=>x.id==id),quantite:v.quantite-1,racheter:$("#rac").checked,hist:[{date:new Date().toLocaleDateString("fr-FR"),plat:$("#plat").value,avec:$("#avec").value.trim(),note:$("#nt").value},...v.hist||[]]})){fiche(id);dire("Santé ! C'est noté.")}};
+ if($("#ouv"))$("#ouv").onclick=async()=>{const c=vins.find(x=>x.id==id)||v;if(await sauver({...c,quantite:Math.max(0,c.quantite-1),racheter:$("#rac").checked,hist:[{date:new Date().toLocaleDateString("fr-FR"),plat:$("#plat").value,avec:$("#avec").value.trim(),note:$("#nt").value,...(commun?{qui:commun.role}:{})},...c.hist||[]]})){fiche(id);dire("Santé ! C'est noté.")}};
  scrollTo(0,0)}
 
 const CONSIGNE=`Voici la photo d'une étiquette de vin. Réponds UNIQUEMENT avec un objet JSON ayant les clés ${Object.keys(CH).join(", ")}. Chaque clé vaut {"v":"valeur","s":"statut"}. Statut "lu" : écrit lisiblement sur l'étiquette. Statut "estimé" : déduit de tes connaissances (autorisé pour region, pays, couleur, cepages, debut, fin, style, temperature). Statut "à vérifier" : illisible ou incertain, avec v vide. N'invente jamais un nom, un domaine ou un millésime. couleur : rouge, blanc, rosé, effervescent ou doux. debut et fin : années sur 4 chiffres.`;
@@ -723,7 +724,7 @@ async function preparer(fichier){
  const d=x.getImageData(0,0,900,1200).data;let s=0,n=0;for(let i=0;i<d.length;i+=400){s+=d[i]+d[i+1]+d[i+2];n+=3}
  const g=Math.min(1.25,Math.max(.95,115/(s/n||115)));
  const c2=document.createElement("canvas");c2.width=900;c2.height=1200;const y=c2.getContext("2d");y.filter=`brightness(${g}) contrast(1.04)`;y.drawImage(c,0,0);
- return c2.toDataURL("image/jpeg",.82)}
+ let q=.82,u=c2.toDataURL("image/jpeg",q);while(u.length>7e5&&q>.3)u=c2.toDataURL("image/jpeg",q-=.12);return u}
 async function choisir(input){
  if(!input.files[0])return;
  try{brouillon.photo=await preparer(input.files[0]);$("#ap").innerHTML=`<img class="photo" style="max-width:180px" src="${brouillon.photo}" alt="Aperçu">`;
@@ -754,7 +755,7 @@ function proposerStock(n,v){
  ${n.photo?`<label><input type="checkbox" id="plusp" style="width:auto;margin-right:8px" ${v.photo?"":"checked"}>Mettre ma nouvelle photo sur la fiche</label>`:""}
  <div class="rang"><button id="oui" ${autre?'class="sec"':""}>Augmenter la quantité</button><button id="non" ${autre?"":'class="sec"'}>${autre?`Créer une fiche ${E(n.millesime)}`:"C'est un autre vin"}</button></div>`;
  $("#oui").onclick=async()=>{const k=Math.floor(+$("#plusq").value);if(!(k>0))return dire("Indiquez au moins une bouteille.");
-  if(await sauver({...v,quantite:q+k,racheter:false,...(n.photo&&$("#plusp").checked?{photo:n.photo}:{})})){fiche(v.id);dire(`C'est noté : ${q+k} en cave.`)}};
+  const c=vins.find(x=>x.id==v.id)||v,q2=(+c.quantite||0)+k;if(await sauver({...c,quantite:q2,racheter:false,...(n.photo&&$("#plusp").checked?{photo:n.photo}:{})})){fiche(v.id);dire(`C'est noté : ${q2} en cave.`)}};
  $("#non").onclick=()=>formulaire({...n,autre:v.id,quantite:Math.max(1,Math.floor(+$("#plusq").value||1))});
  scrollTo(0,0)}
 function remplir(){
@@ -764,7 +765,7 @@ function remplir(){
 function formulaire(v){
  const champ=(k,t,type="text")=>{const s=v.statut?.[k];return`<label>${t}${s?`<span class="tag ${s=="à vérifier"?"verif":""}">${E(s)}</span>`:""}${k=="couleur"?`<select name="couleur"><option value="">Choisir</option>${Object.keys(COUL).map(c=>`<option ${v.couleur==c?"selected":""}>${c}</option>`).join("")}</select>`:`<input name="${k}" type="${type}" step="any" value="${E(v[k])}">`}</label>`};
  vue.innerHTML=`<div class="haut"><button class="rond" aria-label="Annuler" onclick="retour()">${CHEVRON}</button></div><h2>Vérifiez la fiche</h2><p><img class="photo" style="max-width:220px" src="${photo(v)}" alt="" onerror="this.remove()"></p>
- <form>${Object.entries(CH).map(([k,t])=>champ(k,t)).join("")}${champ("quantite","Quantité","number")}${champ("emplacement","Emplacement (casier, carton…)")}${champ("prix","Prix d'achat (€)","number")}${champ("vivino","Note Vivino (sur 5)","number")}${champ("note","Ma note sur 10","number")}${champ("commentaire","Commentaire")}<button>Enregistrer</button></form>`;
+ <form>${Object.entries(CH).map(([k,t])=>champ(k,t)).join("")}${champ("quantite","Quantité","number")}${champ("emplacement","Emplacement (casier, carton…)")}${champ("prix","Prix d'achat (€)","number")}${champ("vivino","Note Vivino (sur 5)","number")}${champ(roleNote(),"Ma note sur 10","number")}${champ("commentaire","Commentaire")}<button>Enregistrer</button></form>`;
  vue.querySelector("form").onsubmit=async ev=>{ev.preventDefault();
   const n={...v,...Object.fromEntries(new FormData(ev.target))};
   if(!n.nom.trim())return dire("Il manque au moins le nom du vin.");
@@ -773,11 +774,12 @@ function formulaire(v){
   if(d)return proposerStock(n,d);
   delete n.autre;
   for(const k in n.statut||{})if(n[k]!=v[k])delete n.statut[k];
-  n.id=v.id||"v"+Date.now();if(await sauver(n)){aller("vins");dire("Rangé à la cave.")}};
+  const c=v.id&&vins.find(x=>x.id==v.id);if(c){for(const k in n)if(k!="quantite"&&k!="statut"&&String(n[k]??"")==String(v[k]??""))c[k]===undefined?delete n[k]:n[k]=c[k];n.quantite=Math.max(0,(+c.quantite||0)+n.quantite-(+v.quantite||0))}
+  n.id=v.id||"v"+Date.now()+Math.random().toString(36).slice(2,5);if(await sauver(n)){aller("vins");dire("Rangé à la cave.")}};
  scrollTo(0,0)}
 
 function reglages(){
- vue.innerHTML=`<div class="haut"><button class="rond" aria-label="Retour" onclick="retour()">${CHEVRON}</button></div><h2>Sauvegarde</h2><p>Vos vins restent sur ce téléphone. Exportez la cave régulièrement et gardez le fichier en lieu sûr.</p>
+ vue.innerHTML=`<div class="haut"><button class="rond" aria-label="Retour" onclick="retour()">${CHEVRON}</button></div><h2>Sauvegarde</h2><p>${commun?"Vos vins sont sur vos deux téléphones et dans la cave commune. Par sécurité, exportez":"Vos vins restent sur ce téléphone. Exportez"} la cave régulièrement et gardez le fichier en lieu sûr.</p>
  <div class="rang"><button onclick="exporter()">Exporter ma cave</button><label class="bouton sec">Importer une cave<input type="file" accept=".json,application/json" onchange="importer(this.files[0])"></label></div>`}
 function exporter(){noter("cave-export",Date.now());const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"cave-du-patron",version:1,vins})],{type:"application/json"}));a.download=`cave-du-patron-${new Date().toISOString().slice(0,10)}.json`;a.click();dire("Fichier créé dans vos téléchargements.")}
 async function importer(f){
@@ -1085,7 +1087,7 @@ function accueil(){
  <div class="compteurs"><div><b>${Math.round(val).toLocaleString("fr-FR")} €</b><span>valeur de la cave</span>${sans?`<small>${sans} bouteille${sans>1?"s":""} sans prix</small>`:""}</div><div><b>${nb}</b><span>bouteille${nb>1?"s":""} en stock</span><small>${Object.entries(par).sort((a,b)=>b[1]-a[1]).filter(([c])=>c!="à préciser").map(([c,q])=>`${q} ${E(c)}${q>1&&/^(rouge|blanc|rosé|effervescent)$/.test(c)?"s":""}`).join(", ")}</small></div></div>
  <h2 class="section">Quel goût cherchez-vous ?</h2>${barreR}<details class="tous-gouts" ontoggle="this.open&&!$('#gouts').firstChild&&rayonDe(rayonGout)"><summary>Tous les goûts, cépages et régions</summary><div id="gouts"></div></details>
  ${fav.length?`<div class="ligne"><h2>Mes favoris</h2><button onclick="mesFavoris()">Tout voir</button></div><div class="rangee">${fav.slice(0,12).map(v=>tuile(v,"")).join("")}</div>`:""}
- ${vite.length?`<div class="ligne"><h2>À ouvrir sans tarder</h2></div><div class="rangee">${vite.map(v=>tuile(v,W.get(v).f<AN?"apogée sans doute passée":(W.get(v).saisi?"avant fin ":"vers ")+W.get(v).f)).join("")}</div>`:""}${rappel()}${LIENPLUS}`}
+ ${vite.length?`<div class="ligne"><h2>À ouvrir sans tarder</h2></div><div class="rangee">${vite.map(v=>tuile(v,W.get(v).f<AN?"apogée sans doute passée":(W.get(v).saisi?"avant fin ":"vers ")+W.get(v).f)).join("")}</div>`:""}${carteCom()||rappel()}${LIENPLUS}`}
 
 // ---------- Ajouter un vin : trois gestes, la consigne reste cachée ----------
 const choixPhoto=(f,t1="Prendre une photo",t2="Choisir une image")=>`<div class="rang fichiers"><label class="bouton">${t1}<input type="file" accept="image/*" capture="environment" onchange="${f}"></label><label class="bouton sec">${t2}<input type="file" accept="image/*" onchange="${f}"></label></div>`;
@@ -1109,7 +1111,7 @@ function fondu(sens,fn,avant,apres){
  const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName="";go();const b=apres&&apres();if(b){b.style.viewTransitionName="bouteille";t.finished.finally(()=>b.style.viewTransitionName="")}});
  t.ready.catch(()=>{});t.finished.catch(()=>{});t.updateCallbackDone.catch(e=>console.error(e))}
 const anime=(sens,f)=>(...a)=>fondu(sens,()=>f(...a));
-let ficheOuverte=null;
+const ficheBrute=fiche;let ficheOuverte=null;
 {const f=fiche,r=retour,al=aller;
  fiche=id=>{const deja=ficheOuverte;if(!deja)positions[onglet]=scrollY;ficheOuverte=id;fondu("avant",()=>{f(id);document.body.dataset.o="sous"},()=>deja?null:(event?.target?.closest?.(".tuile,.carte,.bouteille")?.querySelector("img,svg")||cible(id)),()=>$(".portrait img,.portrait svg"))};
  retour=()=>{const id=ficheOuverte,y=id?positions[onglet]||0:0;ficheOuverte=null;fondu("retour",()=>{r();scrollTo(0,y)},()=>id&&$(".portrait img,.portrait svg"),()=>id&&cible(id))};
@@ -1119,11 +1121,11 @@ let ficheOuverte=null;
 // ---------- Notes et fiche ----------
 const enCinq=s=>{const[a,b]=s.replace(",",".").split("/").map(Number);return a/b};
 function blocNotes(v){
- const h=(v.hist||[]).find(x=>x.note),moi=+v.note||(h?+h.note:0),viv=+v.vivino,l=[];
- if(moi)l.push(["Vous",vingt(moi)+"/10","votre dégustation"]);if(viv)l.push(["Vivino",vingt(viv)+"/5","saisie par vous"]);
+ const moi=moyenne(v),viv=+v.vivino,l=[],ro=["patron","patronne"].filter(x=>noteDuRole(v,x));
+ if(ro.length)ro.forEach(x=>l.push([NOMROLE[x],vingt(noteDuRole(v,x))+"/10","sa dégustation"]));else if(moi)l.push(["Vous",vingt(moi)+"/10","votre dégustation"]);if(viv)l.push(["Vivino",vingt(viv)+"/5","saisie par vous"]);
  (SOURCES[v.id]||[]).forEach(x=>{if(!(viv&&x[0]=="Vivino"))l.push(x)});
  if(!l.length)return`<section class="notes"><h3>Notes</h3><p class="doux">Pas encore de note fiable. Goûtez-le et donnez la vôtre.</p></section>`;
- const g=moi?[vingt(moi),"/10","Votre note"]:[surCinq(v).toFixed(1).replace(".",","),"/5","Note retenue"];
+ const g=moi?[vingt(moi),"/10",ro.length==2?"Moyenne à deux":ro.length?`Note ${ro[0]=="patron"?"du Patron":"de la Patronne"}`:"Votre note"]:[surCinq(v).toFixed(1).replace(".",","),"/5","Note retenue"];
  return`<section class="notes"><div class="grande"><b>${g[0]}</b><span>${g[1]}</span><small>${g[2]}</small></div><ul>${l.map(x=>`<li><div><strong>${E(x[0])}</strong><em>${E(x[1])}</em></div><i aria-hidden="true"><u style="width:${Math.min(100,enCinq(x[1])*100)}%"></u></i><small>${E(x[2])}</small></li>`).join("")}</ul></section>`}
 function blocInfos(v){
  const g=(t,l)=>{const x=l.filter(([k])=>v[k]);return x.length?`<h3>${t}</h3><dl class="infos">${x.map(([k,n,u])=>`<div><dt>${n}</dt><dd>${E(k=="prix"?vingt(v[k]):v[k])}${u||""}${["estimé","à vérifier"].includes(v.statut?.[k])?` <span class="tag ${v.statut[k]=="estimé"?"":"verif"}">${v.statut[k]}</span>`:""}</dd></div>`).join("")}</dl>`:""};
@@ -1243,7 +1245,7 @@ function dose(i,r,nb){
 const de=n=>(/^[aeiouyhéèêœîâ]/i.test(n)&&!/^(huit|haricots|homard|hachis)/.test(n)?" d'":" de ")+n;
 const RAYONS_C=[["Boucherie et charcuterie",/bœuf|veau|agneau|porc|poulet|poule|coq |canard|dinde|pintade|caille|pigeon|lapin|sanglier|lard|jambon|sauciss|andouill|boudin|bacon|chair|foie|rognon|magret|cuisse|gigot|joue|steak|pavés de rumsteck|entrecôte|tournedos|bavette|viande|moelle|couenne|palette|petit salé|paupiette|escalope|barde|saindoux|os à/i],["Poissonnerie",/poisson|sole|saumon|cabillaud|lieu|loup|morue|moule|homard|crevette|encornet|sardine|maquereau|truite|raie|thon|anguille|saint-jacques|rascasse|sandre|anchois|bisque|quenelle|escargot|grenouille|fumet/i],["Crèmerie",/lait|beurre|crème|fromage|gruyère|comté|emmental|beaufort|abondance|parmesan|reblochon|tome|chèvre|crottin|brocciu|œuf|jaune|blancs d|ravioles|béchamel|glace/i],["Fruits et légumes",/oignon|échalote|ail\b|carotte|poireau|pomme|navet|champignon|cèpe|tomate|poivron|courg|aubergine|fenouil|chou|endive|céleri|persil|thym|romarin|basilic|estragon|ciboulette|aneth|sauge|bouquet|citron|orange|raisin blanc|cerise|fraise|framboise|poire|pêche|mirabelle|laitue|batavia|frisée|petits pois|haricots verts|haricots blancs frais|asperge|artichaut|radis|concombre|cébette|oseille|potimarron|marron|piment|herbes|truffe/i],["Vins et alcools",/vin |vouvray|riesling|chablis|muscadet|picpoul|cidre|bière|cognac|armagnac|calvados|marc|madère|rhum|kirsch|pastis|grand marnier|eau-de-vie|sauternes/i],["Boulangerie",/pain|baguette|brioche|pâte à pain/i]];
 const rayonC=n=>/vin jaune/.test(n)?"Vins et alcools":/navets/.test(n)?"Fruits et légumes":/plat de côtes|filet ou rumsteck/.test(n)?"Boucherie et charcuterie":/grenouille|écrevisse/.test(n)?"Poissonnerie":/pain d'épices|mie de|bouillon|fond de|vinaigre|farine|sucre|huile|moutarde|concentré|chapelure|fécule|maïzena/i.test(n)?/pain|mie/.test(n)?"Boulangerie":"Épicerie":/^lait|pomme|poireau/i.test(n)?/^lait(?!ue)/i.test(n)?"Crèmerie":"Fruits et légumes":(RAYONS_C.find(x=>x[1].test(n))||["Épicerie"])[0];
-const garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){dire("Impossible d'enregistrer sur ce téléphone.")}},relire=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+let garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){dire("Impossible d'enregistrer sur ce téléphone.")}},relire=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
 function liste(l){// l : [{n,nb}]
  const m=new Map;l.forEach(({n,nb})=>{const r=RECETTES.find(x=>x.n==n);if(r)r.ing.forEach(i=>{if(/^eau$/.test(i.n))return;const k=nu(i.n).replace(/s\b/g,"")+"|"+i.u,o=m.get(k)||{q:0,u:i.u,n:i.n,k};o.q+=i.q*nb/r.base;m.set(k,o)})});
  const g={};[...m.values()].forEach(i=>(g[rayonC(i.n)]=g[rayonC(i.n)]||[]).push(i));return g}
@@ -1300,10 +1302,170 @@ function icone(){
   if(r||document.body.dataset.o=="sous"){if(r&&x>0&&!modifie&&!vue.querySelector(".gestes")&&vue.querySelectorAll("input,select,textarea").length<7)r.click();return}
   const k=Object.keys(NOMS),i=k.indexOf(onglet),n=k[i+(x<0?1:-1)];if(i>=0&&n)aller(n)},{passive:true})}
 
+// ---------- Cave commune : les deux téléphones partagent la même base Firebase ----------
+// Ce téléphone garde toujours une copie complète. Chaque changement est noté dans une file, puis envoyé dès qu'il y a du réseau.
+const FB_CONFIG={apiKey:"AIzaSyBRYiOUYcjUz9qWjnJ5Tp6jXmjMKlOIpek",authDomain:"ma-cave-75acf.firebaseapp.com",projectId:"ma-cave-75acf",storageBucket:"ma-cave-75acf.firebasestorage.app",messagingSenderId:"384801155102",appId:"1:384801155102:web:8adc6d0d0d0ee71bdda60f"};
+const FB_URL="https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+const ROLES={patron:"le Patron",patronne:"la Patronne"},NOMROLE={patron:"Patron",patronne:"Patronne"},LISTES=["cave-courses","cave-coches"];
+let commun=(()=>{try{return JSON.parse(localStorage.getItem("cave-commune"))}catch(e){return null}})(),fb=null,utilisateur=null,etatCom="attente",dbCom=null,distant=null,listesD=null,stops=[],envoi=false,enAttente=0,verrou=Promise.resolve();
+const seul=f=>{const p=verrou.then(f,f);verrou=p.catch(()=>{});return p};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x=="object"?Object.fromEntries(Object.keys(x).sort().filter(k=>x[k]!==undefined).map(k=>[k,canon(x[k])])):x;
+const pareil=(a,b)=>JSON.stringify(canon(a))==JSON.stringify(canon(b));
+const net0=v=>{const{_ops,_par,...r}=v;return r};
+const roleNote=()=>commun?"note_"+commun.role:"note";
+const noteDuRole=(v,r)=>+v["note_"+r]||+((v.hist||[]).find(h=>h.qui==r&&h.note)||{}).note||0;
+function moyenne(v){const l=[noteDuRole(v,"patron"),noteDuRole(v,"patronne")].filter(Boolean);if(l.length)return Math.round(l.reduce((a,b)=>a+b,0)/l.length*10)/10;const h=(v.hist||[]).find(x=>x.note&&!x.qui);return+v.note||(h?+h.note:0)}
+
+// File d'attente et copie de secours, dans une petite base à part
+async function ouvrirCom(){if(!dbCom){const r=indexedDB.open("cave-commune",1);r.onupgradeneeded=()=>{r.result.createObjectStore("attente",{autoIncrement:true});r.result.createObjectStore("secours")};dbCom=await req(r)}return dbCom}
+const fini=t=>new Promise((ok,ko)=>{t.oncomplete=ok;t.onabort=t.onerror=()=>ko(t.error)});
+async function mettreEnFile(ops){if(!ops.length)return;const t=(await ouvrirCom()).transaction("attente","readwrite");ops.forEach(o=>t.objectStore("attente").add(o));await fini(t);enAttente+=ops.length}
+async function file(){const s=(await ouvrirCom()).transaction("attente").objectStore("attente"),[k,v]=await Promise.all([req(s.getAllKeys()),req(s.getAll())]);enAttente=k.length;return k.map((x,i)=>({cle:x,op:v[i]}))}
+async function retirerDeFile(cle){const t=(await ouvrirCom()).transaction("attente","readwrite");t.objectStore("attente").delete(cle);await fini(t)}
+
+// Un changement ne contient que ce qui a bougé : deux modifications en même temps s'additionnent au lieu de s'écraser
+function difference(a,b){
+ if(!a)return{op:nid(),id:b.id,neuf:b};
+ const o={op:nid(),id:b.id,met:{},ote:[]};
+ for(const k in b)if(!["id","quantite","hist"].includes(k)&&!pareil(a[k],b[k]))b[k]===undefined?o.ote.push(k):o.met[k]=b[k];
+ for(const k in a)if(!(k in b)&&k!="hist"&&k!="quantite")o.ote.push(k);
+ const d=(+b.quantite||0)-(+a.quantite||0);if(d)o.dq=d;
+ const vus=new Set((a.hist||[]).map(h=>h.h)),plus=(b.hist||[]).filter(h=>!vus.has(h.h));if(plus.length)o.hist=plus;
+ return Object.keys(o.met).length||o.ote.length||o.dq||o.hist?o:null}
+const reunir=(a,b)=>{const m=new Map([...(a||[]),...(b||[])].map(h=>[h.h,h]));return[...m.values()].sort((x,y)=>(y.t||0)-(x.t||0))};
+function appliquer(d,o){
+ if(d&&(d._ops||[]).includes(o.op))return d;
+ if(o.supprime)return null;
+ let r;
+ if(o.neuf)r={...o.neuf,...(d?.hist||o.neuf.hist?{hist:reunir(o.neuf.hist,d?.hist)}:{})};
+ else{if(!d)return null;r={...d,...o.met};o.ote.forEach(k=>delete r[k]);if(o.dq)r.quantite=Math.max(0,(+d.quantite||0)+o.dq);if(o.hist)r.hist=reunir(d.hist,o.hist)}
+ r._ops=[...(d?._ops||[]),o.op].slice(-40);r._par=o.par;return r}
+const cleListe=(k,x)=>k=="cave-courses"?x.n:x;
+function appliquerListe(d,o){
+ d=d||{};if((d._ops||[]).includes(o.op))return d;
+ const ot=new Set([...o.moins,...o.plus.map(x=>cleListe(o.liste,x))]);
+ return{...d,[o.liste]:[...(d[o.liste]||[]).filter(x=>!ot.has(cleListe(o.liste,x))),...o.plus].slice(-400),_ops:[...(d._ops||[]),o.op].slice(-40)}}
+
+// Tout enregistrement passe par ici : d'abord le téléphone, ensuite la file
+{const brut=ecrire,garde=garder;
+ ecrire=(fn,distantSeul)=>{
+  if(!commun||distantSeul)return brut(fn);
+  return seul(async()=>{
+   const avant=new Map((await req(db.transaction("vins").objectStore("vins").getAll())).map(v=>[v.id,v])),ops=[];
+   await brut(s=>fn({put:v=>{v=JSON.parse(JSON.stringify(v));if(v.hist)v.hist=v.hist.map((h,i)=>h.h?h:{...h,h:nid(),t:Date.now()-i});const o=difference(avant.get(v.id),v);if(o){o.par=commun.role;ops.push(o)}s.put(v)},delete:id=>{ops.push({op:nid(),id,supprime:1,par:commun.role});s.delete(id)}}));
+   await mettreEnFile(ops)}).then(()=>{envoyer()})};
+ garder=(k,v)=>{const av=relire(k);garde(k,v);if(!commun||!LISTES.includes(k))return;
+  const c=x=>cleListe(k,x),A=new Map(av.map(x=>[c(x),x])),B=new Map(v.map(x=>[c(x),x])),plus=v.filter(x=>!pareil(A.get(c(x)),x)),moins=[...A.keys()].filter(x=>!B.has(x));
+  if(plus.length||moins.length)seul(()=>mettreEnFile([{op:nid(),liste:k,plus,moins,par:commun.role}])).then(envoyer)}}
+
+async function chargerFB(){
+ if(fb)return fb;
+ const[A,U,S]=await Promise.all(["app","auth","firestore"].map(x=>import(FB_URL+x+".js"))),app=A.initializeApp(FB_CONFIG),auth=U.getAuth(app),base=S.initializeFirestore(app,{ignoreUndefinedProperties:true});
+ fb={U,S,auth,base,vin:id=>S.doc(base,"vins",id),listes:S.doc(base,"partage","listes"),profils:S.doc(base,"partage","profils")};
+ await new Promise(ok=>{let un=1;U.onAuthStateChanged(auth,u=>{utilisateur=u;if(commun){if(u&&u.uid==commun.uid)ecouter();else{arreter();etatCom="reconnecter"}}if(un){un=0;ok()}})});
+ return fb}
+function arreter(){stops.forEach(f=>f());stops=[]}
+function ecouter(){
+ if(stops.length)return;const{S,base,listes}=fb;etatCom="attente";
+ const ko=e=>{arreter();etatCom=e.code=="permission-denied"?"refus":"horsligne";majEtat()};
+ stops=[S.onSnapshot(S.collection(base,"vins"),{includeMetadataChanges:true},s=>{
+   if(s.metadata.fromCache){etatCom="horsligne";majEtat();return}
+   const premier=!distant,av=distant;distant=new Map(s.docs.map(d=>[d.id,d.data()]));etatCom="ok";
+   const autres=premier?[]:s.docChanges().filter(c=>c.type!="removed"&&c.doc.data()._par!=commun?.role&&!pareil(c.doc.data(),av.get(c.doc.id))).map(c=>c.doc.data());
+   reporter().then(()=>{majEtat();if(autres.length)dire(`${{patron:"Le Patron",patronne:"La Patronne"}[autres[0]._par]||"L'autre téléphone"} a mis à jour ${autres.length==1?"«\u00a0"+autres[0].nom+"\u00a0»":autres.length+" vins"}.`)});envoyer()},ko),
+  S.onSnapshot(listes,{includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;listesD=s.data()||{};reporter()},ko)]}
+// Recopie la base commune sur ce téléphone, en gardant par-dessus ce qui n'est pas encore parti
+function reporter(){return seul(async()=>{
+ if(!commun||!distant)return;const f=await file(),but=new Map([...distant].map(([k,v])=>[k,v]));let change=false;
+ for(const{op}of f)if(!op.liste){const r=appliquer(but.get(op.id),op);r?but.set(op.id,r):but.delete(op.id)}
+ const ici=new Map((await req(db.transaction("vins").objectStore("vins").getAll())).map(v=>[v.id,v])),mets=[],otes=[...ici.keys()].filter(k=>!but.has(k));
+ for(const[k,v]of but){const n={...net0(v),id:k};if(!pareil(ici.get(k),n))mets.push(n)}
+ if(mets.length||otes.length){await ecrire(s=>{mets.forEach(v=>s.put(v));otes.forEach(k=>s.delete(k))},true);await lire();change=true}
+ if(listesD){let d=listesD;for(const{op}of f)if(op.liste)d=appliquerListe(d,op);for(const k of LISTES)if(!pareil(relire(k),d[k]||[])){localStorage.setItem(k,JSON.stringify(d[k]||[]));change=true}}
+ if(change)rafraichir()})}
+async function envoyer(){
+ if(envoi||!commun)return;envoi=true;
+ try{
+  if(!fb)await chargerFB();
+  if(!utilisateur||utilisateur.uid!=commun.uid)return;
+  for(let f;(f=await file()).length;){
+   const{cle,op}=f[0],{S,base,vin,listes}=fb;
+   try{
+    if(op.liste)listesD=await S.runTransaction(base,async t=>{const d=(await t.get(listes)).data(),r=appliquerListe(d,op);t.set(listes,r);return r});
+    else{const r=await S.runTransaction(base,async t=>{const s=await t.get(vin(op.id)),d=s.data(),r=appliquer(d,op);if(r){if(r!==d)t.set(vin(op.id),r)}else if(d)t.delete(vin(op.id));return r});if(distant)r?distant.set(op.id,r):distant.delete(op.id)}
+   }catch(e){if(e.code=="invalid-argument"||e.code=="resource-exhausted"&&/size/i.test(e.message)){dire("Un changement est trop lourd pour la cave commune. Réessayez avec une autre photo.")}else throw e}
+   await retirerDeFile(cle);enAttente--}
+  etatCom=stops.length?"ok":etatCom;majEtat()
+ }catch(e){etatCom=e.code=="permission-denied"?"refus":utilisateur||!fb?"horsligne":"reconnecter";majEtat();clearTimeout(envoyer.t);envoyer.t=setTimeout(envoyer,20000)}
+ finally{envoi=false}}
+addEventListener("online",()=>{if(commun){envoyer()}});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&commun)envoyer()});
+
+// Redessine l'écran ouvert quand l'autre a changé quelque chose, jamais pendant une saisie
+function rafraichir(){
+ if(document.activeElement?.closest?.("input,select,textarea"))return;const y=scrollY;
+ if(ficheOuverte){const v=vins.find(x=>x.id==ficheOuverte);if(!v||!$("#detail")||!$("#zp")?.hidden||!$("#prime")?.hidden||[...vue.querySelectorAll("#detail input:not([type=checkbox])")].some(i=>i.value))return;ficheBrute(ficheOuverte);document.body.dataset.o="sous"}
+ else if(onglet=="recettes"&&(recetteOuverte?volet=="courses":ongletR=="courses"))recetteOuverte?peindreRecette():peindreRecettes();
+ else if(vue.querySelector(".haut")||cherche)return;
+ else if(onglet=="accueil")accueil();else if(onglet=="vins")mesvins();else if(onglet=="plus")plus();else return;
+ scrollTo(0,y)}
+function texteEtat(){return enAttente&&etatCom!="refus"&&etatCom!="reconnecter"?`${enAttente} changement${enAttente>1?"s":""} en attente de réseau`:{ok:"À jour",attente:"Connexion en cours…",horsligne:"Pas de réseau, tout est gardé sur ce téléphone",refus:"Accès refusé par la base",reconnecter:"Reconnectez-vous pour reprendre la synchronisation"}[etatCom]}
+function majEtat(){const e=$("#etatcom");if(e)e.textContent=texteEtat()}
+const carteCom=()=>commun?(etatCom=="reconnecter"?`<div class="soir"><h2>Cave commune</h2><p>Ce téléphone est déconnecté. Vos changements attendent ici.</p><button onclick="commune()">Se reconnecter</button></div>`:""):joursDepuis("cave-com-plus-tard")<7?"":`<div class="soir" id="ccom"><h2>Une cave pour deux</h2><p>Connectez ce téléphone pour partager les mêmes vins, les notes et la liste de courses.</p><div class="rang"><button onclick="commune()">Se connecter</button><button class="sec" onclick="noter('cave-com-plus-tard',Date.now());$('#ccom').remove()">Plus tard</button></div></div>`;
+
+const pageCom=h=>{vue.innerHTML=`<div class="haut"><button class="rond" aria-label="Retour" onclick="retour()">${CHEVRON}</button></div><h2 class="titre">Cave commune</h2>${h}`;scrollTo(0,0)};
+const ERR={"auth/invalid-credential":"E-mail ou mot de passe incorrect.","auth/wrong-password":"E-mail ou mot de passe incorrect.","auth/user-not-found":"E-mail ou mot de passe incorrect.","auth/invalid-email":"Cette adresse e-mail n'est pas valide.","auth/too-many-requests":"Trop d'essais. Attendez quelques minutes.","auth/network-request-failed":"Pas de réseau. Réessayez une fois connecté.","permission-denied":"Ce compte n'a pas accès à la cave. Vérifiez que son UID est bien dans les règles de Firestore.","unavailable":"La base ne répond pas. Vérifiez le réseau et réessayez."};
+const erreur=e=>{console.error(e);dire(ERR[e.code]||"La connexion n'a pas abouti. Vérifiez le réseau et réessayez.")};
+async function commune(){
+ marque("plus");
+ if(commun&&etatCom!="reconnecter")return pageCom(`<p>Ce téléphone est celui ${commun.role=="patron"?"du Patron":"de la Patronne"}.</p><p class="stock" id="etatcom">${texteEtat()}</p><p class="doux">Les vins, les notes et la liste de courses sont les mêmes sur vos deux téléphones.</p><div class="rang"><button class="sec" onclick="recupererSecours()">Télécharger la cave d'avant le partage</button><button class="sec" onclick="quitterCom()">Déconnecter ce téléphone</button></div>`);
+ pageCom(`<p>${commun?"Reconnectez-vous pour envoyer ce qui attend sur ce téléphone.":"Entrez l'e-mail et le mot de passe créés dans Firebase. À faire une seule fois sur ce téléphone."}</p><form id="fcom"><label>E-mail<input name="mail" type="email" autocomplete="username" required></label><label>Mot de passe<input name="mdp" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form><button class="lien" onclick="oubli()">Mot de passe oublié</button>`);
+ $("#fcom").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector("button");b.disabled=true;b.textContent="Connexion…";
+  try{await chargerFB();const r=await fb.U.signInWithEmailAndPassword(fb.auth,f.mail.value.trim(),f.mdp.value);
+   if(commun&&commun.uid==r.user.uid){etatCom="attente";ecouter();envoyer();dire("Vous êtes reconnecté.");return aller("accueil")}
+   if(commun){await fb.U.signOut(fb.auth);throw{code:"autre-compte"}}
+   await choisirRole(r.user)}
+  catch(e){if(e.code=="autre-compte")dire("Ce téléphone appartient à l'autre compte. Déconnectez-le d'abord.");else erreur(e);if(b.isConnected){b.disabled=false;b.textContent="Se connecter"}}}}
+async function oubli(){const m=$("#fcom")?.mail.value.trim();if(!m)return dire("Écrivez d'abord votre e-mail.");try{await chargerFB();await fb.U.sendPasswordResetEmail(fb.auth,m);dire("Si ce compte existe, un e-mail vient de partir.")}catch(e){erreur(e)}}
+async function choisirRole(u){
+ const p=(await fb.S.getDocFromServer(fb.profils)).data()||{};if(p[u.uid])return preparerPartage(u,p[u.uid]);
+ const pris=Object.values(p);
+ pageCom(`<h3>Vous êtes…</h3><p class="doux">Pour séparer vos deux notes sur chaque vin.</p><div class="rang">${Object.keys(ROLES).map(r=>`<button data-r="${r}" ${pris.includes(r)?"disabled":""}>${ROLES[r][0].toUpperCase()+ROLES[r].slice(1)}</button>`).join("")}</div>`);
+ vue.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{try{await fb.S.setDoc(fb.profils,{[u.uid]:b.dataset.r},{merge:true});await preparerPartage(u,b.dataset.r)}catch(e){erreur(e)}})}
+const sansNoteLocale=(v,role)=>{v=JSON.parse(JSON.stringify(v));if(v.note){v["note_"+role]=v["note_"+role]||v.note}delete v.note;delete v.exemple;if(v.hist)v.hist=v.hist.map((h,i)=>({...h,h:h.h||nid(),t:h.t||1e6-i,qui:h.qui||role}));return v};
+const DEPART=new Map([...MA_CAVE,...NOUVEAUX].map(v=>[v.id,v]));
+const jamaisTouche=v=>{const d=DEPART.get(v.id),s=({photo,...r})=>r;return!!d&&pareil(s(v),s(d))};
+async function preparerPartage(u,role){
+ const c=(await fb.S.getDocsFromServer(fb.S.collection(fb.base,"vins"))).docs.map(d=>({...d.data(),id:d.id})),ids=new Set(c.map(v=>v.id)),n=vins.length,s=n>1?"s":"";
+ if(!c.length){
+  pageCom(`<h3>La cave commune est vide</h3><p>Les ${n} vin${s} de ce téléphone vont y être copiés, avec leurs photos et leurs notes. Faites-le depuis le téléphone qui a la cave la plus à jour.</p><button id="go">Copier ces ${n} vin${s}</button>`);
+  $("#go").onclick=()=>{const loc=vins.map(v=>sansNoteLocale(v,role));rejoindre(u,role,loc.map(v=>({op:nid(),id:v.id,neuf:v})),loc)};return}
+ const l=vins.filter(v=>!ids.has(v.id)&&!v.exemple&&!jamaisTouche(v)),reel=vins;vins=c;const sosie=new Map(l.map(v=>[v.id,dejaEnCave(v)]));vins=reel;
+ pageCom(`<p>La cave commune contient ${c.length} vin${c.length>1?"s":""}. Elle va remplacer celle de ce téléphone. Vos notes et vos dégustations sont ajoutées à la cave commune.</p>${l.length?`<h3>Seulement sur ce téléphone</h3><p class="doux">Cochez ceux à ajouter à la cave commune.</p>${l.map(v=>`<label class="coche garde"><input type="checkbox" value="${E(v.id)}" ${sosie.get(v.id)?"":"checked"}><span>${E([v.nom,v.domaine,v.millesime].filter(Boolean).join(", "))}${sosie.get(v.id)?`<br><small class="doux">ressemble à « ${E(sosie.get(v.id).nom)} », déjà dans la cave commune</small>`:""}</span></label>`).join("")}`:""}<div class="rang"><button id="go">Rejoindre la cave commune</button></div>`);
+ $("#go").onclick=()=>{
+  const loc=vins.map(v=>sansNoteLocale(v,role)),ops=[...vue.querySelectorAll("input:checked")].map(i=>{const v=loc.find(x=>x.id==i.value);return{op:nid(),id:v.id,neuf:v}});
+  for(const v of loc)if(ids.has(v.id)){const d=c.find(x=>x.id==v.id),k="note_"+role,vus=new Set((d.hist||[]).map(h=>h.h)),h=(v.hist||[]).filter(x=>!vus.has(x.h)),met=v[k]&&!d[k]?{[k]:v[k]}:{};if(h.length||Object.keys(met).length)ops.push({op:nid(),id:v.id,met,ote:[],...(h.length?{hist:h}:{})})}
+  rejoindre(u,role,ops,loc)}}
+async function rejoindre(u,role,ops,loc){
+ const b=$("#go");b.disabled=true;b.textContent="Un instant…";
+ try{
+  const t=(await ouvrirCom()).transaction(["secours","attente"],"readwrite");t.objectStore("secours").put({date:new Date().toISOString(),vins},"avant");t.objectStore("attente").clear();
+  LISTES.forEach(k=>{const l=relire(k);if(l.length)t.objectStore("attente").add({op:nid(),liste:k,plus:l,moins:[],par:role})});
+  ops.forEach(o=>t.objectStore("attente").add({...o,par:role}));await fini(t);
+  await ecrire(s=>loc.forEach(v=>s.put(v)),true);await lire();
+  commun={uid:u.uid,role};localStorage.setItem("cave-commune",JSON.stringify(commun));distant=null;listesD=null;etatCom="attente";
+  await envoyer();ecouter();dire("Ce téléphone partage la cave commune.");aller("vins")
+ }catch(e){erreur(e);if(b.isConnected){b.disabled=false;b.textContent="Réessayer"}}}
+async function recupererSecours(){const s=await req((await ouvrirCom()).transaction("secours").objectStore("secours").get("avant"));if(!s)return dire("Aucune copie d'avant le partage sur ce téléphone.");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"cave-du-patron",version:1,vins:s.vins})],{type:"application/json"}));a.download=`cave-avant-partage-${s.date.slice(0,10)}.json`;a.click();dire("Fichier créé dans vos téléchargements.")}
+async function quitterCom(){
+ await file();if(!confirm(enAttente?`${enAttente} changement(s) ne sont pas encore partis et seront perdus pour l'autre téléphone. Déconnecter quand même ?`:"Déconnecter ce téléphone ? Il garde une copie de la cave, mais ne recevra plus les changements."))return;
+ arreter();commun=null;distant=null;localStorage.removeItem("cave-commune");try{await chargerFB();await fb.U.signOut(fb.auth)}catch(e){}
+ const t=(await ouvrirCom()).transaction("attente","readwrite");t.objectStore("attente").clear();await fini(t);enAttente=0;dire("Ce téléphone est déconnecté.");aller("accueil")}
+
 (async()=>{
  icone();
  try{const r=indexedDB.open("cave-du-patron",1);r.onupgradeneeded=()=>r.result.createObjectStore("vins",{keyPath:"id"});db=await req(r);await lire();
- await reprendre();await arrivages();
+ await reprendre();await arrivages();if(commun){await file();chargerFB().then(envoyer,()=>{etatCom="horsligne";envoyer()})}
  navigator.storage?.persist?.();aller("accueil")}
  catch(e){vue.innerHTML='<p class="vide">La cave refuse de s\'ouvrir. Quittez la navigation privée et rechargez la page.</p>'}
 })();
